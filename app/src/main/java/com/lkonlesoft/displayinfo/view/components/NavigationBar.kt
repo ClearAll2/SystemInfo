@@ -188,7 +188,7 @@ fun FloatingNavigationBar(
                     val dragDp = with(density) { dragOffsetPx.toDp() }
                     (baseDp + dragDp).coerceIn(0.dp, itemWidth * (totalItems - 1))
                 } else {
-                    itemWidth * selectedIndex
+                    itemWidth * activeHoverIndex
                 }
                 val animatedPillOffset by animateDpAsState(
                     targetValue = targetPillOffsetDp,

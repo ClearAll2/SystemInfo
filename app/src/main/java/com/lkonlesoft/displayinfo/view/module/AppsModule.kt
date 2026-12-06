@@ -51,6 +51,7 @@ import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -68,7 +69,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -115,12 +115,10 @@ fun AppDashboard(onClick: () -> Unit) {
 @Composable
 fun AppsScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: PaddingValues) {
     val context = LocalContext.current
-    val resource = LocalResources.current
     val haptic = LocalHapticFeedback.current
     val width = LocalWindowInfo.current.containerDpSize.width
     val layoutDirection = LocalLayoutDirection.current
     val listState = rememberLazyStaggeredGridState()
-    var showSearchBar by remember { mutableStateOf(true) }
     var previousIndex by remember { mutableIntStateOf(0) }
     var previousScrollOffset by remember { mutableIntStateOf(0) }
     val appTypes = remember {
@@ -158,8 +156,8 @@ fun AppsScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: Paddin
             }
         }
     }
-    val derivedShowBackButton by remember {
-        derivedStateOf {
+    val showSearchBar by remember {
+        computedStateOf {
             val isAtTop = listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0
             if (isAtTop) {
                 true
@@ -170,7 +168,6 @@ fun AppsScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: Paddin
         }
     }
     LaunchedEffect(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset) {
-        showSearchBar = derivedShowBackButton
         previousIndex = listState.firstVisibleItemIndex
         previousScrollOffset = listState.firstVisibleItemScrollOffset
     }
@@ -239,7 +236,10 @@ fun AppsScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: Paddin
                                                 compressionLimit = contentPadding.calculateEndPadding(layoutDirection),
                                             )
                                     ) {
-                                        Text(text = "${resource.getString(type.value)} (${appCountInfo[type.key + 1].value})",
+                                        Text(text = buildString {
+                                            append(stringResource(appCountInfo[index].name))
+                                            append(" (${appCountInfo[index].value})")
+                                        },
                                             fontSize = 14.nonScaledSp,
                                             maxLines = 1,
                                             modifier = Modifier.basicMarquee()

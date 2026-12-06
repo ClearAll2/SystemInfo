@@ -5,8 +5,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val buildCode = 65
-val buildName = "5.2"
+val buildCode = 66
+val buildName = "5.3"
 val appId = "com.lkonlesoft.displayinfo"
 
 android {
@@ -61,9 +61,9 @@ android {
 }
 
 dependencies {
-    implementation("dev.chrisbanes.haze:haze:2.1.0")
-    implementation("dev.chrisbanes.haze:haze-blur:2.1.0")
-    implementation("dev.chrisbanes.haze:haze-blur-materials:2.1.0")
+    implementation("dev.chrisbanes.haze:haze:2.2.0")
+    implementation("dev.chrisbanes.haze:haze-blur:2.2.0")
+    implementation("dev.chrisbanes.haze:haze-blur-materials:2.2.0")
     implementation("io.insert-koin:koin-android:4.2.2")
     implementation("io.insert-koin:koin-androidx-compose:4.2.2")
     implementation("androidx.window:window:1.5.1")
@@ -74,7 +74,7 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.1")
     implementation("androidx.activity:activity-compose:1.13.0")
-    implementation(platform("androidx.compose:compose-bom:2026.11.01"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.activity:activity-ktx:1.13.0")
     implementation("androidx.compose.ui:ui-graphics")
@@ -83,13 +83,13 @@ dependencies {
     implementation("androidx.compose.material3:material3:1.5.0")
     implementation("androidx.navigation:navigation-compose:2.10.2")
     implementation("androidx.work:work-runtime-ktx:2.12.0")
-    implementation("androidx.compose.ui:ui-text:1.13.0")
-    implementation("androidx.compose.animation:animation-core:1.13.0")
-    implementation("androidx.compose.ui:ui-graphics:1.13.0")
+    implementation("androidx.compose.ui:ui-text:1.13.1")
+    implementation("androidx.compose.animation:animation-core:1.13.1")
+    implementation("androidx.compose.ui:ui-graphics:1.13.1")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4:1.13.0")
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4:1.13.1")
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

@@ -269,7 +269,7 @@ private fun FlipClockContent(
         val totalWidth = maxWidth
         val totalHeight = maxHeight
 
-        val (tileWidth, tileHeight) = if (isPortrait) {
+        val [tileWidth, tileHeight] = if (isPortrait) {
             val clockWidth = totalWidth * 0.88f
             val calculatedWidth = (clockWidth - 28.dp) / 2f
             val calculatedHeight = calculatedWidth * 1.15f
