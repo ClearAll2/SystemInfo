@@ -38,7 +38,16 @@ Simple and adaptive UI.
   <img src="screenshots/55.png" alt="sp5"  height="360px"/>
   <img src="screenshots/56.png" alt="sp6"  height="360px"/>	
 </p>
-Screenshots made by Hotpot.ai
+<p>
+  <img src="screenshots/f1.png" alt="f1"  height="360px"/>
+  <img src="screenshots/f2.png" alt="f2"  height="360px"/>
+  <img src="screenshots/f3.png" alt="f3"  height="360px"/>
+  <img src="screenshots/f4.png" alt="f4"  height="360px"/>
+  <img src="screenshots/f5.png" alt="f5"  height="360px"/>
+  <img src="screenshots/f6.png" alt="f6"  height="360px"/>
+  <img src="screenshots/f7.png" alt="f7"  height="360px"/>	
+</p>
+Screenshots made by Hotpot.ai & Claude
 
 ## Minimum supported Android version
 Android 7.0 (Nougat)
