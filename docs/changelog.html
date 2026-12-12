@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Changelog — System Info</title>
+  <meta name="description" content="Release notes and version history for the System Info Android app.">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('si-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="System Info Home">
+        <img src="favicon.ico" alt="System Info icon" class="brand-icon">
+        <span>System Info</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#modules">Modules</a></li>
+          <li><a href="index.html#screenshots">Screenshots</a></li>
+          <li><a href="changelog.html" class="active">Changelog</a></li>
+          <li><a href="index.html#support">Support</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <a href="https://play.google.com/store/apps/details?id=com.lkonlesoft.displayinfo" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta-desktop">
+          Get App
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#modules">Modules</a></li>
+      <li><a href="index.html#screenshots">Screenshots</a></li>
+      <li><a href="changelog.html" class="active">Changelog</a></li>
+      <li><a href="index.html#support">Support</a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.lkonlesoft.displayinfo" target="_blank" rel="noopener noreferrer">Get on Google Play</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-card">
+          <div>
+            <span class="section-eyebrow">Release History</span>
+            <h1>Changelog</h1>
+            <p id="changelogIntro">
+              Thank you for choosing System Info! We're constantly making changes and improvements to enhance your experience. To stay updated with the latest features and improvements, please keep your updates turned on.
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+            <a href="https://play.google.com/store/apps/details?id=com.lkonlesoft.displayinfo" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Update on Play Store</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="changelog-layout">
+      <div class="container">
+        <div class="timeline" id="changelogTimeline">
+          <article class="release-card latest">
+            <div class="release-header">
+              <h2 class="release-version">5.2</h2>
+              <span class="release-badge">Latest</span>
+            </div>
+            <ul class="release-list">
+              <li>New GPS Test screen.</li>
+              <li>Minor improvements.</li>
+            </ul>
+          </article>
+
+          <article class="release-card">
+            <div class="release-header"><h2 class="release-version">5.1</h2></div>
+            <ul class="release-list">
+              <li>New Flip Clock screensaver 💪.</li>
+              <li>Support Uzbek language (thanks to Sherzodbek Sher).</li>
+              <li>Improved performance and efficiency of Charging screensaver, removed support for Quick setting tile.</li>
+              <li>Fixed a bug that app shortcuts didn't work.</li>
+            </ul>
+          </article>
+
+          <article class="release-card">
+            <div class="release-header"><h2 class="release-version">5.0</h2></div>
+            <ul class="release-list">
+              <li>Tests Module: A brand-new module to test your device hardware.</li>
+              <li>Monitors Module: Brand-new real-time tracking and monitoring tools.</li>
+              <li>Charging Screensaver: Give your screen a sleek look while powering up.</li>
+              <li>Under the Hood: Performance and stability boost across the entire app.</li>
+              <li>Minimum OS Update: Now requires Android 7.0 (Nougat) or higher.</li>
+              <li>Fun fact: 90% of the new code in this release was built with the help of AI 🤖!</li>
+            </ul>
+          </article>
+
+          <article class="release-card">
+            <div class="release-header"><h2 class="release-version">4.3</h2></div>
+            <ul class="release-list">
+              <li>New Sensors info.</li>
+              <li>A revamped Battery widget.</li>
+              <li>Improved Storage and Camera info.</li>
+              <li>Various performance and UI improvements throughout the app.</li>
+            </ul>
+          </article>
+
+          <article class="release-card">
+            <div class="release-header"><h2 class="release-version">4.2</h2></div>
+            <ul class="release-list">
+              <li>New Wi-Fi details info.</li>
+              <li>Storage, Memory and Battery UI improvements.</li>
+            </ul>
+          </article>
+
+          <article class="release-card">
+            <div class="release-header"><h2 class="release-version">4.1</h2></div>
+            <ul class="release-list">
+              <li>DRM info should now show Max HDCP level.</li>
+              <li>New "Disabled" tag for inactive apps.</li>
+              <li>New changelog and homepage sections.</li>
+            </ul>
+          </article>
+
+          <article class="release-card">
+            <div class="release-header"><h2 class="release-version">4.0</h2></div>
+            <ul class="release-list">
+              <li>Material 3 Expressive design</li>
+              <li>New list dashboard</li>
+              <li>New theme picker</li>
+              <li>New Media info</li>
+              <li>New Camera and Apps section for details dashboard</li>
+              <li>More info of SoC, Bluetooth and more</li>
+              <li>Android 17 ready</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="favicon.ico" alt="System Info">
+        <span>© 2026 <a href="mailto:lkonle@proton.me">LKONLE</a> • Published on <a href="https://play.google.com/store/apps/details?id=com.lkonlesoft.displayinfo" target="_blank" rel="noopener noreferrer">Google Play Store</a></span>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="https://sleep.lkonle.cc/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="https://sleep.lkonle.cc/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+        <a href="mailto:lkonle@proton.me">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

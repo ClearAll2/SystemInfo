@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Info — Get to know the specifications of your device</title>
+  <meta name="description" content="A simple, modern Android app built with Material 3 Expressive to inspect device hardware, test sensors, and monitor performance—100% offline.">
+  <meta property="og:title" content="System Info — Know Your Device">
+  <meta property="og:description" content="Inspect System, SoC, GPU, Display, Battery, Sensors, run hardware tests, and monitor CPU & Network entirely offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://si.lkonle.cc/">
+  <meta property="og:image" content="https://si.lkonle.cc/screenshots/f1.png">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('si-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="System Info Home">
+        <img src="favicon.ico" alt="System Info icon" class="brand-icon">
+        <span>System Info</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <a href="https://play.google.com/store/apps/details?id=com.lkonlesoft.displayinfo" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta-desktop">
+          Get App
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <ul class="mobile-nav-list">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="changelog.html">Changelog</a></li>
+      <li><a href="#support">Support</a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.lkonlesoft.displayinfo" target="_blank" rel="noopener noreferrer">Get on Google Play</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <a href="changelog.html" class="pill-badge">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span id="heroVersionBadge">Version 5.2 • New GPS Test screen</span>
+          </a>
+
+          <h1 class="hero-title">
+            Know every detail of <span class="gradient-text">your Android device</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            System Info is a modern, lightweight Android utility built with passion to inspect hardware specs, test device components, and monitor performance—collected <strong>100% offline</strong> directly from your device.
+          </p>
+
+          <div class="hero-cta">
+            <a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.lkonlesoft.displayinfo&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1" target="_blank" rel="noopener noreferrer">
+              <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png">
+            </a>
+            <a href="#screenshots" class="btn btn-secondary">
+              Explore UI
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              100% Offline
+            </span>
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+              Android 7.0+ (Nougat)
+            </span>
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              Material 3 Expressive
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-showcase-card">
+            <div class="hero-showcase-header">
+              <span class="shot-sub">Adaptive UI Preview</span>
+              <div class="hero-device-switch" role="group" aria-label="Preview device form factor">
+                <button type="button" class="hero-device-btn active" data-hero-preview="screenshots/f1.png" data-hero-alt="System Info running on foldable device">Foldable</button>
+                <button type="button" class="hero-device-btn" data-hero-preview="screenshots/51.png" data-hero-alt="System Info running on smartphone">Phone</button>
+              </div>
+            </div>
+            <div class="hero-preview-frame">
+              <img id="heroPreviewImg" src="screenshots/f1.png" alt="System Info running on foldable device">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features & Modules Bento -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Everything In One Place</span>
+          <h2 class="section-title">Deep hardware diagnostics, interactive tests, and live monitors</h2>
+          <p class="section-desc">
+            Designed with an adaptive dashboard (grid or list) and theme picker, System Info gives you instant clarity across every subsystem of your phone or foldable.
+          </p>
+        </div>
+
+        <div class="bento-grid" id="modules">
+          <!-- Device Inspector -->
+          <article class="bento-card col-span-7">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <rect x="9" y="9" width="6" height="6"/>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+              </svg>
+            </div>
+            <h3>Comprehensive Device Inspector</h3>
+            <p>Read detailed hardware, software, media, and security capabilities organized cleanly on the Home dashboard.</p>
+            <div class="tag-cloud">
+              <span class="tag">System</span>
+              <span class="tag">Android</span>
+              <span class="tag">SoC / CPU</span>
+              <span class="tag">GPU</span>
+              <span class="tag">Display</span>
+              <span class="tag">Battery</span>
+              <span class="tag">Storage</span>
+              <span class="tag">Memory</span>
+              <span class="tag">Network / Wi-Fi</span>
+              <span class="tag">Camera</span>
+              <span class="tag">Connectivity</span>
+              <span class="tag">DRM (Max HDCP)</span>
+              <span class="tag">Root Status</span>
+              <span class="tag">Sensors</span>
+              <span class="tag">All Apps &amp; Disabled Tags</span>
+            </div>
+          </article>
+
+          <!-- Hardware Tests -->
+          <article class="bento-card col-span-5">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <h3>Hardware Tests Module</h3>
+            <p>Verify display uniformity, touch response, sensors, and GPS reception right from the dedicated Tests tab.</p>
+            <div class="tag-cloud">
+              <span class="tag">Color Test</span>
+              <span class="tag">Touch Test</span>
+              <span class="tag">Flashlight</span>
+              <span class="tag">Vibration</span>
+              <span class="tag">Light Sensor</span>
+              <span class="tag">Proximity</span>
+              <span class="tag">Accelerometer</span>
+              <span class="tag tag-accent">GPS Test (v5.2)</span>
+            </div>
+          </article>
+
+          <!-- Real-Time Monitors -->
+          <article class="bento-card col-span-4">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <h3>Real-Time Monitors</h3>
+            <p>Track live activity with clean visual telemetry without leaving the app.</p>
+            <div class="tag-cloud">
+              <span class="tag">CPU Usage</span>
+              <span class="tag">Network Monitor</span>
+            </div>
+          </article>
+
+          <!-- Screensavers & Widgets -->
+          <article class="bento-card col-span-4">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="7" width="12" height="10" rx="2"/>
+                <line x1="12" y1="7" x2="12" y2="17"/>
+                <circle cx="12" cy="12" r="10"/>
+              </svg>
+            </div>
+            <h3>Screensavers &amp; Widgets</h3>
+            <p>Enhance your desk setup and home screen with minimalist utility views.</p>
+            <div class="tag-cloud">
+              <span class="tag tag-accent">Flip Clock (v5.1)</span>
+              <span class="tag">Charging Screensaver</span>
+              <span class="tag">2×2 Battery Cycle Widget</span>
+            </div>
+          </article>
+
+          <!-- Adaptive Experience -->
+          <article class="bento-card col-span-4">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.44 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </div>
+            <h3>Personalization &amp; Reach</h3>
+            <p>Tailored for Android 7.0 through Android 17 with adaptive phone and foldable layouts.</p>
+            <div class="tag-cloud">
+              <span class="tag">Theme Picker</span>
+              <span class="tag">Grid &amp; List Views</span>
+              <span class="tag">Multi-language</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="gallery-controls">
+          <div>
+            <span class="section-eyebrow">Screenshots</span>
+            <h2 class="section-title" style="margin-bottom: 6px;">Simple and adaptive UI</h2>
+            <p class="section-desc">Switch between smartphone and foldable layouts. Click any screen to inspect it full-size.</p>
+          </div>
+
+          <div class="segmented-tabs" role="tablist" aria-label="Device screenshots">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-gallery-filter="foldable">Foldable (7)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-gallery-filter="phone">Phone (6)</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Foldable Screenshots -->
+          <button type="button" class="shot-card" data-device="foldable" data-src="screenshots/f1.png" data-caption="Know your device — Home Dashboard">
+            <div class="shot-media"><img src="screenshots/f1.png" alt="Know your device on foldable" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Know your device</div><div class="shot-sub">Home Dashboard</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-device="foldable" data-src="screenshots/f2.png" data-caption="Test your hardware — Diagnostic Suite">
+            <div class="shot-media"><img src="screenshots/f2.png" alt="Test your hardware on foldable" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Test your hardware</div><div class="shot-sub">8 Built-in Tests</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-device="foldable" data-src="screenshots/f3.png" data-caption="Monitors device — CPU &amp; Network">
+            <div class="shot-media"><img src="screenshots/f3.png" alt="Monitors device on foldable" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Monitors device</div><div class="shot-sub">Real-time Tracking</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-device="foldable" data-src="screenshots/f4.png" data-caption="Find installed apps — Search &amp; Filter">
+            <div class="shot-media"><img src="screenshots/f4.png" alt="Find installed apps on foldable" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Find installed apps</div><div class="shot-sub">System &amp; User Filter</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-device="foldable" data-src="screenshots/f5.png" data-caption="Charging screensaver — Sleek Charging View">
+            <div class="shot-media"><img src="screenshots/f5.png" alt="Charging screensaver on foldable" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Charging screensaver</div><div class="shot-sub">Minimalist Battery Arc</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-device="foldable" data-src="screenshots/f6.png" data-caption="Flip clock screensaver — Retro Desk Clock">
+            <div class="shot-media"><img src="screenshots/f6.png" alt="Flip clock screensaver on foldable" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Flip clock screensaver</div><div class="shot-sub">New in v5.1</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-device="foldable" data-src="screenshots/f7.png" data-caption="And much more — Battery Cycle Count Widget">
+            <div class="shot-media"><img src="screenshots/f7.png" alt="Battery cycle count widget on foldable" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Battery Widget</div><div class="shot-sub">2×2 Cycle Count</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <!-- Phone Screenshots -->
+          <button type="button" class="shot-card" data-device="phone" data-src="screenshots/51.png" data-caption="Know your device — Phone Home" hidden>
+            <div class="shot-media"><img src="screenshots/51.png" alt="Know your device on phone" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Know your device</div><div class="shot-sub">Home Dashboard</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-device="phone" data-src="screenshots/52.png" data-caption="Test your hardware — Phone Tests" hidden>
+            <div class="shot-media"><img src="screenshots/52.png" alt="Test your hardware on phone" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Test your hardware</div><div class="shot-sub">Diagnostics Tab</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-device="phone" data-src="screenshots/53.png" data-caption="Monitors device — Live CPU &amp; Network" hidden>
+            <div class="shot-media"><img src="screenshots/53.png" alt="Monitors device on phone" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Monitors device</div><div class="shot-sub">Live Telemetry</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-device="phone" data-src="screenshots/54.png" data-caption="Charging screensaver — Phone" hidden>
+            <div class="shot-media"><img src="screenshots/54.png" alt="Charging screensaver on phone" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Charging screensaver</div><div class="shot-sub">Ambient Display</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-device="phone" data-src="screenshots/55.png" data-caption="Find your apps — Dark Theme" hidden>
+            <div class="shot-media"><img src="screenshots/55.png" alt="Find your apps in dark mode on phone" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">Find your apps</div><div class="shot-sub">Dark Mode &amp; Tags</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-device="phone" data-src="screenshots/56.png" data-caption="And much more — Home Screen Widget" hidden>
+            <div class="shot-media"><img src="screenshots/56.png" alt="Battery cycle count widget on phone" loading="lazy"></div>
+            <div class="shot-caption">
+              <div><div class="shot-title">And much more...</div><div class="shot-sub">Cycle Count Widget</div></div>
+              <span class="shot-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            </div>
+          </button>
+        </div>
+
+        <p class="gallery-attribution">Screenshots made by Hotpot.ai &amp; Claude.</p>
+      </div>
+    </section>
+
+    <!-- Offline Promise Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="offline-banner">
+          <div>
+            <h2>100% Offline. Zero Cloud Reliance.</h2>
+            <p>
+              All device information is collected locally directly from your hardware and Android APIs without relying on any external internet sources.
+            </p>
+          </div>
+          <div class="offline-stats">
+            <div class="stat-box">
+              <div class="stat-value">Android 7.0+</div>
+              <div class="stat-label">Nougat to Android 17 ready</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="bannerVersionValue">v5.2</div>
+              <div class="stat-label"><a href="changelog.html" style="text-decoration: underline;">View full changelog →</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Donate -->
+    <section class="section" id="support">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Community &amp; Support</span>
+          <h2 class="section-title">Like System Info?</h2>
+          <p class="section-desc">System Info is crafted in free time with passion. Here is how you can help it grow.</p>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-card">
+            <div>
+              <h3>Leave a Review</h3>
+              <p>If you enjoy using System Info, rating and sharing it on Google Play helps a lot.</p>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=com.lkonlesoft.displayinfo" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Open Google Play
+            </a>
+          </div>
+
+          <div class="support-card">
+            <div>
+              <h3>Buy Me a Coffee</h3>
+              <p>Want to support ongoing updates, hardware tests, and new device support?</p>
+            </div>
+            <a href="https://paypal.me/clearall2?country.x=VN&locale.x=en_US" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Donate via PayPal
+            </a>
+          </div>
+
+          <div class="support-card">
+            <div>
+              <h3>Release Notes &amp; Contact</h3>
+              <p>Check what changed in recent releases or send feedback directly via email.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="changelog.html" class="btn btn-secondary">Changelog</a>
+              <a href="mailto:lkonle@proton.me" class="btn btn-secondary">Email</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="favicon.ico" alt="System Info">
+        <span>© 2026 <a href="mailto:lkonle@proton.me">LKONLE</a> • Published on <a href="https://play.google.com/store/apps/details?id=com.lkonlesoft.displayinfo" target="_blank" rel="noopener noreferrer">Google Play Store</a></span>
+      </div>
+
+      <div class="footer-links">
+        <a href="changelog.html">Changelog</a>
+        <a href="https://sleep.lkonle.cc/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="https://sleep.lkonle.cc/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+        <a href="mailto:lkonle@proton.me">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <div class="lightbox-dialog">
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="Previous screenshot">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="Next screenshot">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="Close screenshot viewer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
