@@ -6,11 +6,15 @@ import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.CapturedAnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -74,8 +78,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -91,6 +97,7 @@ import com.lkonlesoft.displayinfo.helper.copyTextToClipboard
 import com.lkonlesoft.displayinfo.helper.getBatteryLevelColor
 import com.lkonlesoft.displayinfo.helper.getMemoryLevelColor
 import com.lkonlesoft.displayinfo.helper.toBitmap
+import com.lkonlesoft.displayinfo.`object`.NavigationItem
 
 @Composable
 fun BigTile(
@@ -769,5 +776,56 @@ fun GeneralDialogPopup (content: @Composable () -> Unit, onDismiss: () -> Unit) 
             shape = RoundedCornerShape(24.dp)) {
             content()
         }
+    }
+}
+
+@Composable
+fun FloatingNavBarItem(
+    item: NavigationItem,
+    isSelected: Boolean,
+    onClick: () -> Unit
+) {
+    val haptic = LocalHapticFeedback.current
+    val backgroundColor by animateColorAsState(
+        targetValue = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
+        animationSpec = tween(220), label = ""
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+        animationSpec = tween(220), label = ""
+    )
+
+    Row(
+        modifier = Modifier
+            .padding(4.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(40.dp))
+            .background(backgroundColor)
+            .clickable(onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
+                onClick()
+            })
+            .padding(horizontal = 12.dp, vertical = 12.dp)
+            .animateContentSize(tween(220)),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+    ) {
+        CapturedAnimatedVisibility(visible = isSelected,
+            enter = fadeIn(tween(220)) + scaleIn(tween(220)),
+            exit = fadeOut(tween(220)) + scaleOut(tween(220))
+        ) {
+            Icon(
+                imageVector = ImageVector.vectorResource(id = item.icon),
+                contentDescription = null,
+                tint = contentColor,
+            )
+        }
+        Text(
+            text = stringResource(id = item.name),
+            color = contentColor,
+            fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+            fontSize = 14.nonScaledSp,
+            maxLines = 1,
+            softWrap = false
+        )
     }
 }

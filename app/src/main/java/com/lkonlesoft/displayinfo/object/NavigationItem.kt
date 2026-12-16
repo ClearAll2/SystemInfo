@@ -84,4 +84,8 @@ sealed class NavigationItem (
     data object CPUMonitor: NavigationItem(name = R.string.cpu_usage, route = "cpuMonitor", R.drawable.developer_board_24px, R.drawable.developer_board_24px)
     data object NetworkMonitor: NavigationItem(name = R.string.network_monitor, route = "networkMonitor", R.drawable.network_check_24px, R.drawable.network_check_24px)
 
+    //extra
+    data object ConnectivityFeatures: NavigationItem(name = R.string.features, route = "connectivityFeatures",R.drawable.bluetooth_connected_24px, R.drawable.bluetooth_connected_24px)
+    data object ConnectedDevices: NavigationItem(name = R.string.connected_devices, route = "connectedDevices", R.drawable.devices_other, R.drawable.devices_other)
+
 }
