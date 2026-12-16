@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lkonlesoft.displayinfo.R
 import com.lkonlesoft.displayinfo.`object`.AppTheme
 import com.lkonlesoft.displayinfo.view.components.CommonSwitchOption
@@ -75,16 +76,17 @@ import com.lkonlesoft.displayinfo.viewmodel.SettingsViewModel
 
 @Composable
 fun SettingsScreen(
-    longPressCopy: Boolean,
-    typographyType: Int,
-    copyTitle: Boolean,
-    showNotice: Boolean,
-    appColor: Int,
-    isDynamicColors: Boolean,
     settings: SettingsViewModel,
     onAboutClick: () -> Unit,
     paddingValues: PaddingValues
 ) {
+    val typographyType by settings.typographyType.collectAsStateWithLifecycle()
+    val appColor by settings.appColor.collectAsStateWithLifecycle()
+    val useDynamicColors by settings.useDynamicColors.collectAsStateWithLifecycle()
+    val longPressCopy by settings.longPressCopy.collectAsStateWithLifecycle()
+    val copyTitle by settings.copyTitle.collectAsStateWithLifecycle()
+    val showNotice by settings.showNotice.collectAsStateWithLifecycle()
+    val showTabName by settings.showTabName.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val resource = LocalResources.current
     val layoutDirection = LocalLayoutDirection.current
@@ -181,23 +183,6 @@ fun SettingsScreen(
     ) {
         item {
             Column {
-                HeaderLine(title = stringResource(R.string.language))
-                IndividualLine(
-                    title = stringResource(
-                        localeOptions.entries.firstOrNull { it.key == currentLang }?.value
-                            ?: R.string.system_default
-                    ),
-                    info = "($currentLang)",
-                    onClick = {
-                        showLangDialog = !showLangDialog
-                    },
-                    isFirst = true,
-                    isLast = true
-                )
-            }
-        }
-        item {
-            Column {
                 HeaderLine(title = stringResource(R.string.appearance))
                 ThemeSelector(
                     selectedTheme = appColor,
@@ -220,15 +205,27 @@ fun SettingsScreen(
                         text = R.string.material_you,
                         subText = R.string.material_you_details,
                         extra = "",
-                        checked = isDynamicColors,
+                        checked = useDynamicColors,
                         onClick = {
-                            settings.setUseDynamicColors(!isDynamicColors)
+                            settings.setUseDynamicColors(!useDynamicColors)
                         },
                         onSwitch = {
                             settings.setUseDynamicColors(it)
                         }
                     )
                 }
+                CommonSwitchOption(
+                    text = R.string.show_labels,
+                    subText = R.string.show_labels_details,
+                    extra = "",
+                    checked = showTabName,
+                    onClick = {
+                        settings.setShowTabName(!showTabName)
+                    },
+                    onSwitch = {
+                        settings.setShowTabName(it)
+                    }
+                )
                 CommonSwitchOption(
                     text = R.string.show_warning_notice,
                     subText = R.string.show_warning_notice_details,
@@ -290,6 +287,23 @@ fun SettingsScreen(
                             Toast.makeText(context, resource.getString(R.string.failure), Toast.LENGTH_SHORT).show()
                         }
                     },
+                    isLast = true
+                )
+            }
+        }
+        item {
+            Column {
+                HeaderLine(title = stringResource(R.string.language))
+                IndividualLine(
+                    title = stringResource(
+                        localeOptions.entries.firstOrNull { it.key == currentLang }?.value
+                            ?: R.string.system_default
+                    ),
+                    info = "($currentLang)",
+                    onClick = {
+                        showLangDialog = !showLangDialog
+                    },
+                    isFirst = true,
                     isLast = true
                 )
             }

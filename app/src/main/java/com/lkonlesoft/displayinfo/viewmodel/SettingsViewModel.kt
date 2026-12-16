@@ -23,6 +23,9 @@ class SettingsViewModel(private val settingsManager: SettingsManager) : ViewMode
     private val _useDynamicColors = MutableStateFlow(true)
     val useDynamicColors = _useDynamicColors.asStateFlow()
 
+    private val _showTabName = MutableStateFlow(true)
+    val showTabName = _showTabName.asStateFlow()
+
     private val _longPressCopy = MutableStateFlow(true)
     val longPressCopy = _longPressCopy.asStateFlow()
 
@@ -37,6 +40,7 @@ class SettingsViewModel(private val settingsManager: SettingsManager) : ViewMode
             _typographyType.emit(settingsManager.getSettingsInt("typographyType"))
             _currentView.emit(settingsManager.getSettingsInt("currentView"))
             _useDynamicColors.emit(settingsManager.getSettingLogic("useDynamicColors"))
+            _showTabName.emit(settingsManager.getSettingLogic("showTabName"))
             val appColor = settingsManager.getSettingsInt("appColor")
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && appColor == 0){
                 _appColor.emit(2)
@@ -82,6 +86,13 @@ class SettingsViewModel(private val settingsManager: SettingsManager) : ViewMode
         viewModelScope.launch (Dispatchers.IO) {
             settingsManager.saveSettingLogic("useDynamicColors", useDynamicColors)
             _useDynamicColors.value = useDynamicColors
+        }
+    }
+
+    fun setShowTabName(showTabName: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) {
+            settingsManager.saveSettingLogic("showTabName", showTabName)
+            _showTabName.value = showTabName
         }
     }
 

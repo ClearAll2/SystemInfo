@@ -475,4 +475,6 @@
     <string name="screensaver">Ekran himoyachisi</string>
     <string name="screensaver_access">Qurilmani zaryadlash paytida ajoyib ekran himoyachilarini koʻrsatish</string>
     <string name="not_all_device_warning">Mavjudlik ishlab chiqaruvchiga qarab farq qiladi</string>
+    <string name="show_labels">Navigatsiya tugmalari yorliqlarini koʻrsatish</string>
+    <string name="show_labels_details">Ushbu parametr ekranning eng kichik DPI va shrift miqyosi sozlamalari tomonidan e\'tiborsiz qoldiriladi</string>
 </resources>

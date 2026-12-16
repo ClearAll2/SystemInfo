@@ -51,10 +51,6 @@ fun MainNavigation(
     settings: SettingsViewModel,
     navController: NavHostController,
     currentRoute: String?,
-    appColor: Int,
-    typographyType: Int,
-    currentView: Int,
-    isDynamicColors: Boolean,
     paddingValues: PaddingValues
 ) {
     val longPressCopy by settings.longPressCopy.collectAsStateWithLifecycle()
@@ -107,13 +103,7 @@ fun MainNavigation(
             )) {
             SettingsScreen(
                 settings = settings,
-                typographyType = typographyType,
-                longPressCopy = longPressCopy,
-                copyTitle = copyTitle,
-                showNotice = showNotice,
                 paddingValues = paddingValues,
-                appColor = appColor,
-                isDynamicColors = isDynamicColors,
                 onAboutClick = {
                     navController.navigate(NavigationItem.About.route)
                 }
@@ -136,6 +126,7 @@ fun MainNavigation(
                     uriPattern = "si://info/${NavigationItem.Home.route}"
                 }
             )) {
+            val currentView by settings.currentView.collectAsStateWithLifecycle()
             HomeScreen(
                 navController = navController,
                 currentRoute = currentRoute,

@@ -463,4 +463,6 @@
     <string name="screensaver">Hình nền bảo vệ màn hình</string>
     <string name="screensaver_access">Hiển thị hình nền bảo vệ màn hình ấn tượng khi sạc thiết bị</string>
     <string name="not_all_device_warning">Khả năng hỗ trợ tùy thuộc vào nhà sản xuất</string>
+    <string name="show_labels">Hiển thị nhãn nút điều hướng</string>
+    <string name="show_labels_details">Tùy chọn này bị bỏ qua bởi cài đặt DPI nhỏ nhất và tỷ lệ phông chữ của màn hình</string>
 </resources>

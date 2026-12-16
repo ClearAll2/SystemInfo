@@ -759,3 +759,15 @@ fun ListViewItem(
             Spacer(modifier = Modifier.height(2.dp))
     }
 }
+
+@Composable
+fun GeneralDialogPopup (content: @Composable () -> Unit, onDismiss: () -> Unit) {
+    Dialog(
+        onDismissRequest = onDismiss
+    ) {
+        Surface(tonalElevation = 10.dp,
+            shape = RoundedCornerShape(24.dp)) {
+            content()
+        }
+    }
+}

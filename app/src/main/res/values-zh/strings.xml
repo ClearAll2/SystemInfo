@@ -463,4 +463,6 @@
     <string name="screensaver">屏保</string>
     <string name="screensaver_access">在设备充电时显示精美的屏保</string>
     <string name="not_all_device_warning">可用性因制造商而异</string>
+    <string name="show_labels">显示导航按钮标签</string>
+    <string name="show_labels_details">此选项会被屏幕的最小 DPI 和字体缩放设置忽略</string>
 </resources>

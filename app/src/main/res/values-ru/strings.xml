@@ -463,4 +463,6 @@
     <string name="screensaver">Заставка</string>
     <string name="screensaver_access">Показывайте эффектные заставки во время зарядки устройства</string>
     <string name="not_all_device_warning">Доступность зависит от производителя</string>
+    <string name="show_labels">Показывать подписи кнопок навигации</string>
+    <string name="show_labels_details">Этот параметр игнорируется настройками минимального DPI и масштаба шрифта экрана</string>
 </resources>

@@ -174,6 +174,7 @@ fun MainContext(settings: SettingsViewModel){
     val currentView by settings.currentView.collectAsStateWithLifecycle()
     val appColor by settings.appColor.collectAsStateWithLifecycle()
     val useDynamicColors by settings.useDynamicColors.collectAsStateWithLifecycle()
+    val showTabName by settings.showTabName.collectAsStateWithLifecycle()
     val state = rememberTopAppBarState()
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(state)
     val navController = rememberNavController()
@@ -364,6 +365,7 @@ fun MainContext(settings: SettingsViewModel){
                         FloatingNavigationBar(
                             hazeState = hazeState,
                             currentRoute = currentRoute,
+                            showTabName = showTabName,
                             onRouteSelected = { route -> navController.navigate(route) }
                         )
                     }
@@ -374,10 +376,6 @@ fun MainContext(settings: SettingsViewModel){
                     settings = settings,
                     navController = navController,
                     currentRoute = currentRoute,
-                    typographyType = typographyType,
-                    currentView = currentView,
-                    appColor = appColor,
-                    isDynamicColors = useDynamicColors,
                     paddingValues = paddingValues)
             }
         }

@@ -463,4 +463,6 @@
     <string name="screensaver">Économiseur d\'écran</string>
     <string name="screensaver_access">Affichez de superbes économiseurs d\'écran pendant la charge de votre appareil</string>
     <string name="not_all_device_warning">La disponibilité varie selon le fabricant</string>
+    <string name="show_labels">Afficher les libellés des boutons de navigation</string>
+    <string name="show_labels_details">Cette option est ignorée par les paramètres de DPI minimale et d\'échelle de police de l\'écran</string>
 </resources>

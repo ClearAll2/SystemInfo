@@ -463,4 +463,6 @@
     <string name="screensaver">Schermbeveiliging</string>
     <string name="screensaver_access">Toon prachtige schermbeveiligingen tijdens het opladen van je apparaat</string>
     <string name="not_all_device_warning">Beschikbaarheid verschilt per fabrikant</string>
+    <string name="show_labels">Navigatieknoppenlabels tonen</string>
+    <string name="show_labels_details">Deze optie wordt genegeerd door de kleinste DPI- en lettergrootte-instellingen van het scherm</string>
 </resources>

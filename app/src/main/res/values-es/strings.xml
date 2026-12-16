@@ -463,4 +463,6 @@
     <string name="screensaver">Salvapantallas</string>
     <string name="screensaver_access">Muestra salvapantallas impresionantes mientras se carga el dispositivo</string>
     <string name="not_all_device_warning">La disponibilidad varía según el fabricante</string>
+    <string name="show_labels">Mostrar etiquetas de los botones de navegación</string>
+    <string name="show_labels_details">Esta opción es ignorada por la configuración de DPI más pequeña y la escala de fuente de la pantalla</string>
 </resources>

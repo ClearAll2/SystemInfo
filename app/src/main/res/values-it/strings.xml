@@ -463,4 +463,6 @@
     <string name="screensaver">Salvaschermo</string>
     <string name="screensaver_access">Mostra splendidi salvaschermo durante la ricarica del dispositivo</string>
     <string name="not_all_device_warning">La disponibilità varia a seconda del produttore</string>
+    <string name="show_labels">Mostra le etichette dei pulsanti di navigazione</string>
+    <string name="show_labels_details">Questa opzione viene ignorata dalle impostazioni di DPI più basso e di scala del carattere del display</string>
 </resources>

@@ -66,6 +66,7 @@ fun FloatingNavigationBar(
     modifier: Modifier = Modifier,
     hazeState: HazeState,
     currentRoute: String?,
+    showTabName: Boolean,
     onRouteSelected: (String) -> Unit
 ) {
     val fontScale = LocalDensity.current.fontScale
@@ -86,7 +87,7 @@ fun FloatingNavigationBar(
     var dragOffsetPx by remember { mutableFloatStateOf(0f) }
     var activeHoverIndex by remember { mutableIntStateOf(selectedIndex) }
     val itemWidth = 90.dp
-    val showLabels = LocalWindowInfo.current.containerDpSize.width >= 360.dp || fontScale > 1.2
+    val showLabels = showTabName && LocalWindowInfo.current.containerDpSize.width >= 360.dp && fontScale < 1.3
     LaunchedEffect(selectedIndex) {
         if (selectedIndex >= 0)
             activeHoverIndex = selectedIndex

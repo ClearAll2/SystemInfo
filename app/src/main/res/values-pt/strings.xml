@@ -463,4 +463,6 @@
     <string name="screensaver">Protetor de tela</string>
     <string name="screensaver_access">Exibe protetores de tela impressionantes enquanto o dispositivo carrega</string>
     <string name="not_all_device_warning">A disponibilidade varia de acordo com o fabricante</string>
+    <string name="show_labels">Mostrar rótulos dos botões de navegação</string>
+    <string name="show_labels_details">Esta opção é ignorada pelas configurações de DPI mais baixo e escala de fonte da tela</string>
 </resources>

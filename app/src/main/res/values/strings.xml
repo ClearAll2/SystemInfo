@@ -475,4 +475,6 @@
     <string name="screensaver">Screensaver</string>
     <string name="screensaver_access">Display stunning screensavers while charging your device</string>
     <string name="not_all_device_warning">Availability varies by manufacturer</string>
+    <string name="show_labels">Show navigation button labels</string>
+    <string name="show_labels_details">This option is ignored by the display\'s smallest DPI and font scale settings</string>
 </resources>

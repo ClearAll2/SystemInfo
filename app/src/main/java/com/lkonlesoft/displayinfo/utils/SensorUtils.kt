@@ -30,6 +30,8 @@ class SensorUtils(private val context: Context) {
             add(DeviceInfo(R.string.name, sensor.name))
             add(DeviceInfo(R.string.vendor, sensor.vendor))
             add(DeviceInfo(R.string.power, sensor.power, " mA"))
+            add(DeviceInfo(R.string.version, sensor.version))
+            add(DeviceInfo(R.string.resolution, sensor.resolution))
             add(DeviceInfo(R.string.max_range, "%.2f".format(sensor.maximumRange), unit))
         }
     }

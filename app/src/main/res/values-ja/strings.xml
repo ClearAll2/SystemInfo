@@ -463,4 +463,6 @@
     <string name="screensaver">スクリーンセーバー</string>
     <string name="screensaver_access">充電中に魅力的なスクリーンセーバーを表示</string>
     <string name="not_all_device_warning">利用可否はメーカーによって異なります</string>
+    <string name="show_labels">ナビゲーションボタンのラベルを表示</string>
+    <string name="show_labels_details">このオプションは、ディスプレイの最小 DPI およびフォントスケール設定によって無視されます</string>
 </resources>
