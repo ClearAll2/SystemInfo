@@ -465,4 +465,6 @@
     <string name="not_all_device_warning">제조사에 따라 사용 가능 여부가 다릅니다</string>
     <string name="show_labels">탐색 버튼 라벨 표시</string>
     <string name="show_labels_details">이 옵션은 디스플레이의 최소 DPI 및 글꼴 배율 설정에 의해 무시됩니다</string>
+    <string name="is_emulator">에뮬레이터 여부</string>
+    <string name="page_size">페이지 크기</string>
 </resources>

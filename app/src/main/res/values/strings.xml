@@ -477,4 +477,6 @@
     <string name="not_all_device_warning">Availability varies by manufacturer</string>
     <string name="show_labels">Show navigation button labels</string>
     <string name="show_labels_details">This option is ignored by the display\'s smallest DPI and font scale settings</string>
+    <string name="is_emulator">Is Emulator</string>
+    <string name="page_size">Page size</string>
 </resources>

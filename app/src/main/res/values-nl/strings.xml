@@ -465,4 +465,6 @@
     <string name="not_all_device_warning">Beschikbaarheid verschilt per fabrikant</string>
     <string name="show_labels">Navigatieknoppenlabels tonen</string>
     <string name="show_labels_details">Deze optie wordt genegeerd door de kleinste DPI- en lettergrootte-instellingen van het scherm</string>
+    <string name="is_emulator">Is emulator</string>
+    <string name="page_size">Paginagrootte</string>
 </resources>

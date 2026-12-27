@@ -1,5 +1,6 @@
 package com.lkonlesoft.displayinfo.view.module
 
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -64,6 +65,7 @@ fun SystemScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: Padd
     val systemUtils = remember { SystemUtils(context) }
     val deviceInfoList = remember { systemUtils.getDeviceData()}
     val deviceFeaturesList = remember { systemUtils.getDeviceFeatures() }
+    val strongBoxInfo = remember { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) systemUtils.getStrongBoxInfo() else emptyList() }
     var rootInfoList by remember { mutableStateOf(emptyList<DeviceInfo>()) }
     var extraInfoList by remember { mutableStateOf(emptyList<DeviceInfo>()) }
 
@@ -97,6 +99,23 @@ fun SystemScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: Padd
                         isFirst = deviceInfoList.first() == it,
                         isLast = deviceInfoList.last() == it
                     )
+                }
+            }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
+            item {
+                Column {
+                    HeaderLine(title = stringResource(R.string.strong_box))
+                    strongBoxInfo.forEach {
+                        IndividualLine(
+                            title = stringResource(it.name),
+                            info = it.value.toString(),
+                            canLongPress = longPressCopy,
+                            copyTitle = copyTitle,
+                            isLast = strongBoxInfo.last() == it,
+                            isFirst = strongBoxInfo.first() == it
+                        )
+                    }
                 }
             }
         }

@@ -5,6 +5,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
+import android.system.Os
+import android.system.OsConstants
 import androidx.annotation.RequiresApi
 import com.lkonlesoft.displayinfo.R
 import com.lkonlesoft.displayinfo.helper.dc.DeviceInfo
@@ -39,6 +41,14 @@ class SystemUtils(private val context: Context) {
         )
     }
 
+    @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
+    fun getStrongBoxInfo(): List<DeviceInfo> {
+        return buildList {
+            add(DeviceInfo(R.string.model, getStrongBoxModel()))
+            add(DeviceInfo(R.string.manufacturer, getStrongBoxVendor()))
+        }
+    }
+
     fun getRootData(): List<DeviceInfo>{
         return listOf(
             DeviceInfo(R.string.root, if (isDeviceRooted()) context.getString(R.string.yes) else context.getString(R.string.not_detected)),
@@ -57,7 +67,7 @@ class SystemUtils(private val context: Context) {
             DeviceInfo(R.string.treble, if (isTrebleSupported()) context.getString(R.string.supported) else context.getString(R.string.not_supported)),
             DeviceInfo(R.string.seamless_update, if (isSeamlessUpdateSupported()) context.getString(R.string.supported) else context.getString(R.string.not_supported)),
             DeviceInfo(R.string.active_slot, if (isSeamlessUpdateSupported() && getActiveSlot() != context.getString(R.string.unknown)) getActiveSlot() else context.getString(R.string.n_a)),
-
+            DeviceInfo(R.string.is_emulator, if (isEmulator()) context.getString(R.string.yes) else context.getString(R.string.no))
         )
     }
 
@@ -288,5 +298,37 @@ class SystemUtils(private val context: Context) {
 
     fun hasFileBasedEncryption(): Boolean {
         return pm.hasSystemFeature("android.software.file_based_encryption")
+    }
+
+    fun isEmulator(): Boolean {
+        return (Build.FINGERPRINT.startsWith("generic")
+                || Build.FINGERPRINT.startsWith("unknown")
+                || Build.MODEL.contains("google_sdk")
+                || Build.MODEL.contains("Emulator")
+                || Build.MODEL.contains("Android SDK built for x86")
+                || Build.MANUFACTURER.contains("Genymotion")
+                || Build.HARDWARE.contains("goldfish")
+                || Build.HARDWARE.contains("ranchu")
+                || Build.PRODUCT.contains("sdk_gphone")
+                || Build.PRODUCT.contains("emulator")
+                || Build.PRODUCT.contains("simulator")
+                || (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic"))
+                || Build.BOARD == "unknown")
+    }
+
+    fun getPageSize(): Long {
+        return Os.sysconf(OsConstants._SC_PAGESIZE).div(1024)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
+    fun getStrongBoxModel(): String {
+        val strongBox = Build.STRONGBOX_MODEL
+        return if (strongBox != "unsupported") strongBox else context.getString(R.string.not_supported)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
+    fun getStrongBoxVendor(): String {
+        val vendor = Build.STRONGBOX_MANUFACTURER
+        return if (vendor != "unsupported") vendor else context.getString(R.string.not_supported)
     }
 }

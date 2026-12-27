@@ -465,4 +465,6 @@
     <string name="not_all_device_warning">La disponibilidad varía según el fabricante</string>
     <string name="show_labels">Mostrar etiquetas de los botones de navegación</string>
     <string name="show_labels_details">Esta opción es ignorada por la configuración de DPI más pequeña y la escala de fuente de la pantalla</string>
+    <string name="is_emulator">Es emulador</string>
+    <string name="page_size">Tamaño de página</string>
 </resources>

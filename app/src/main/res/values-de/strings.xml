@@ -466,4 +466,6 @@
     <string name="not_all_device_warning">Verfügbarkeit hängt vom Hersteller ab</string>
     <string name="show_labels">Navigationsschaltflächen-Beschriftungen anzeigen</string>
     <string name="show_labels_details">Diese Option wird von den kleinsten DPI- und Schriftgrößeneinstellungen des Displays ignoriert</string>
+    <string name="is_emulator">Ist Emulator</string>
+    <string name="page_size">Seitengröße</string>
 </resources>

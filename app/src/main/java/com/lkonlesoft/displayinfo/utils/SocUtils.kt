@@ -1,8 +1,6 @@
 package com.lkonlesoft.displayinfo.utils
 
-import android.app.ActivityManager
 import android.content.Context
-import android.content.Context.ACTIVITY_SERVICE
 import android.opengl.EGL14
 import android.opengl.GLES20
 import android.os.Build
@@ -36,9 +34,9 @@ class SocUtils(private val context: Context) {
     private val path = "/sys/devices/system/cpu/"
     private var previousCpuStats: List<LongArray>? = null
 
-    private val activityManager by lazy {
+    /*private val activityManager by lazy {
         context.applicationContext.getSystemService(ACTIVITY_SERVICE) as ActivityManager
-    }
+    }*/
 
     private fun getSupportedABI(): String {
         val supportedABIS = Build.SUPPORTED_ABIS
@@ -101,17 +99,15 @@ class SocUtils(private val context: Context) {
     fun getCPUInfo(): List<DeviceInfo>{
         val numCores = getNumberOfCores()
         val governor = getCpuGovernor(0)
-        /*val minMaxFrequencies = (0 until numCores).map { getMinMaxFreq(it) }
-        val retList = minMaxFrequencies.mapIndexed { index, freq ->
-            val minFreq = freq.first
-            val maxFreq = freq.second
-            DeviceInfo(R.string.core, "${index+1}", if (minFreq != -1L && maxFreq != -1L) "${freq.first} - ${freq.second} MHz" else context.getString(R.string.unknown), 1)
-        }*/
-        return listOf(
-            DeviceInfo(R.string.cores, numCores.toString()),
-            DeviceInfo(R.string.governor, governor),
-            DeviceInfo(R.string.supported_abi, getSupportedABI())
-        ) /*+ retList*/
+        return buildList {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                add(DeviceInfo(R.string.model, Build.SOC_MODEL))
+                add(DeviceInfo(R.string.manufacturer, Build.SOC_MANUFACTURER))
+            }
+            add(DeviceInfo(R.string.cores, numCores.toString()))
+            add(DeviceInfo(R.string.governor, governor))
+            add(DeviceInfo(R.string.supported_abi, getSupportedABI()))
+        }
     }
 
     fun getCPUUsage(): List<DeviceInfo>{
@@ -151,7 +147,7 @@ class SocUtils(private val context: Context) {
         val result = mutableListOf<ClusterInfo>()
         clusters.forEach { cores ->
             val firstCore = cores.first()
-            val (min, max) = getMinMaxFreq(firstCore)
+            val [min, max] = getMinMaxFreq(firstCore)
             val coresRange = if (cores.size > 1) "${cores.first()+1}-${cores.last()+1}" else "${cores.first()+1}"
 
             result.add(
@@ -242,7 +238,7 @@ class SocUtils(private val context: Context) {
         for (i in 0 until numCores) {
             val curFreq = frequencies.getOrElse(i) { -1 }
             val gov = governors.getOrElse(i) { context.getString(R.string.unknown) }
-            val (minFreq, maxFreq) = getMinMaxFreq(i)
+            val [minFreq, maxFreq] = getMinMaxFreq(i)
             val isOffline = curFreq <= 0
 
             val usage = if (isOffline) {

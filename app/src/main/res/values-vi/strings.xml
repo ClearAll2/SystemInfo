@@ -465,4 +465,6 @@
     <string name="not_all_device_warning">Khả năng hỗ trợ tùy thuộc vào nhà sản xuất</string>
     <string name="show_labels">Hiển thị nhãn nút điều hướng</string>
     <string name="show_labels_details">Tùy chọn này bị bỏ qua bởi cài đặt DPI nhỏ nhất và tỷ lệ phông chữ của màn hình</string>
+    <string name="is_emulator">Là giả lập</string>
+    <string name="page_size">Kích thước trang</string>
 </resources>

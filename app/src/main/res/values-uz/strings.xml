@@ -13,7 +13,7 @@
     <string name="settings">Sozlamalar</string>
     <string name="android">Android</string>
     <string name="battery">Batareya</string>
-    <string name="memory">Xotira</string>
+    <string name="memory">Operativ xotira</string>
     <string name="device">Qurilma</string>
     <string name="model">Model</string>
     <string name="product">Mahsulot</string>
@@ -28,7 +28,7 @@
     <string name="device_features">Qurilma xususiyatlari</string>
     <string name="android_version">Android versiyasi</string>
     <string name="api_level">API darajasi</string>
-    <string name="security_patch">Xavfsizlik yamoqchasi</string>
+    <string name="security_patch">Xavfsizlik yamog\'i</string>
     <string name="sdk">SDK</string>
     <string name="id">ID</string>
     <string name="build_id">Qurilma ID</string>
@@ -82,12 +82,12 @@
     <string name="temperature">Harorat</string>
     <string name="voltage">Kuchlanishi</string>
     <string name="technology">Texnologiya</string>
-    <string name="used">Foydalanilgan</string>
-    <string name="available_ram">Mavjud RAM</string>
-    <string name="used_ram">Ishlatilgan RAM</string>
+    <string name="used">Foydalanilgan xotira</string>
+    <string name="available_ram">Qolgan RAM</string>
+    <string name="used_ram">Foydalanilgan RAM</string>
     <string name="total_ram">Barcha RAM</string>
-    <string name="free">Bepul</string>
-    <string name="total">Jami</string>
+    <string name="free">Qolgan xotira</string>
+    <string name="total">Jami xotira</string>
     <string name="internal_storage">Ichki xotira</string>
     <string name="external_storage">Tashqi xotira</string>
     <string name="cpu_info">Protsessor ma\'lumotlari</string>
@@ -125,7 +125,7 @@
     <string name="device_language">Til</string>
     <string name="device_locale">Mahalliy</string>
     <string name="system_info">Tizim ma\'lumotlari</string>
-    <string name="soc">SoC</string>
+    <string name="soc">Protsessor</string>
     <string name="camera">Kamera</string>
     <string name="connectivity">Ulanish imkoniyati</string>
     <string name="extra">Qo\'shimcha</string>
@@ -134,7 +134,7 @@
     <string name="treble">Uch baravar</string>
     <string name="seamless_update">Uzluksiz yangilanishlar</string>
     <string name="active_slot">Faol uyasi</string>
-    <string name="root">Root bo\'lgan</string>
+    <string name="root">Root</string>
     <string name="yes">Ha</string>
     <string name="no">Yo\'q</string>
     <string name="size">O\'lcham</string>
@@ -169,8 +169,8 @@
     <string name="icc_id">ICCID</string>
     <string name="subscription_id">Obuna ID</string>
     <string name="sim_info">SIM karta ma\'lumoti</string>
-    <string name="has_magisk">Magisk ilovasi o\'rnatildi</string>
-    <string name="has_magisk_properties">Magisk xususiyatlar o\'rnatildi</string>
+    <string name="has_magisk">Magisk ilovasi</string>
+    <string name="has_magisk_properties">Magisk xususiyatlari</string>
     <string name="not_detected">Aniqlanmadi</string>
     <string name="battery_notice">Shuni yodda tutingki, ushbu qurilma batareyasiga oid ma\'lumotlar sotuvchining ixtiyoriga ko\'ra yashirin bo\'lishi yoki ochiq taqdim etilishi mumkin. Ba\'zi sotuvchilar batareyaning sig\'imi, turi yoki ishlash ko\'rsatkichlari kabi batafsil texnik xususiyatlarini ko\'rsatishni tanlaydilar; boshqalar esa tijorat sirlari yoki raqobat sababli ushbu ma\'lumotlardan foydalanishni cheklashlari mumkin.</string>
     <string name="battery_notice_title">Batareya haqida ma\'lumot</string>
@@ -205,7 +205,7 @@
     <string name="max_zoom_ratio">Maksimal kattalashtirish koeffitsiyenti</string>
     <string name="is_stabilization_supported">Barqarorlashtirish</string>
     <string name="stabilization_modes">Barqarorlashtirish rejimlari</string>
-    <string name="battery_notice_2">Batareya sikllari soni Android 14n versiyasidan boshlab mavjud, ammo uning aniqligi turli ishlab chiqaruvchilarda turlicha bo\'lishi mumkin.</string>
+    <string name="battery_notice_2">Batareya sikllari soni Android 14 versiyasidan boshlab mavjud, ammo uning aniqligi turli ishlab chiqaruvchilarda turlicha bo\'lishi mumkin.</string>
     <string name="drm_notice_title">DRM Sertifikatlashtirish bo\'yicha eslatma</string>
     <string name="drm_notice">Shuni yodda tutingki, ushbu qurilmadagi Raqamli huquqlarni boshqarish (DRM) ma\'lumotlari striming ilovalari tomonidan sertifikatlanmagan bo\'lishi mumkin.</string>
     <string name="wifi">WIFI</string>
@@ -238,7 +238,7 @@
     <string name="en">Inglizcha</string>
     <string name="vi">Vyetnamcha</string>
     <string name="uz">Oʻzbek</string>
-    <string name="system_default">Tizim standarti</string>
+    <string name="system_default">Tizim tili</string>
     <string name="OK">OK</string>
     <string name="connected">Ulangan</string>
     <string name="disconnected">Ulanmagan</string>
@@ -308,7 +308,7 @@
     <string name="signal_strength">Signal kuchi</string>
     <string name="frequency">Chastota</string>
     <string name="channel">Kanal</string>
-    <string name="wifi_standard">Wi-Fi standard</string>
+    <string name="wifi_standard">Standard Wi-Fi</string>
     <string name="excellent">Ajoyib</string>
     <string name="fair">Adolatli</string>
     <string name="weak">Zaif</string>
@@ -477,4 +477,6 @@
     <string name="not_all_device_warning">Mavjudlik ishlab chiqaruvchiga qarab farq qiladi</string>
     <string name="show_labels">Navigatsiya tugmalari yorliqlarini koʻrsatish</string>
     <string name="show_labels_details">Ushbu parametr ekranning eng kichik DPI va shrift miqyosi sozlamalari tomonidan e\'tiborsiz qoldiriladi</string>
+    <string name="is_emulator">Emulyatormi</string>
+    <string name="page_size">Sahifa oʻlchami</string>
 </resources>

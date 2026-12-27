@@ -16,6 +16,7 @@
     <string name="ssid" translatable="false">SSID</string>
     <string name="title_activity_charging" translatable="false">ChargingActivity</string>
     <string name="haze" translatable="false">Haze</string>
+    <string name="strong_box" translatable="false">StrongBox</string>
     <string name="haze_credit" translatable="false">Chris Banes</string>
     <string name="haze_credit_link" translatable="false">https://chrisbanes.github.io/haze/latest/</string>
     <string name="uz_translator_credit" translatable="false">Sherzodbek Sher</string>

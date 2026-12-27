@@ -465,4 +465,6 @@
     <string name="not_all_device_warning">Доступность зависит от производителя</string>
     <string name="show_labels">Показывать подписи кнопок навигации</string>
     <string name="show_labels_details">Этот параметр игнорируется настройками минимального DPI и масштаба шрифта экрана</string>
+    <string name="is_emulator">Это эмулятор</string>
+    <string name="page_size">Размер страницы</string>
 </resources>
