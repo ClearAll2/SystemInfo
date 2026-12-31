@@ -2,6 +2,13 @@
 
 Thank you for choosing System Info! We're constantly making changes and improvements to enhance your experience. To stay updated with the latest features and improvements, please keep your updates turned on.
 
+## 5.4
+
+* New Battery \& Memory Monitor.
+* System \& SoC info improvements.
+* Updated Uzbek translation (thanks to Sherzodbek Sher).
+* Bug fixes and performance improvements.
+
 ## 5.3
 
 * New "Show navigation button labels" option.
