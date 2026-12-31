@@ -467,4 +467,18 @@
     <string name="show_labels_details">Tùy chọn này bị bỏ qua bởi cài đặt DPI nhỏ nhất và tỷ lệ phông chữ của màn hình</string>
     <string name="is_emulator">Là giả lập</string>
     <string name="page_size">Kích thước trang</string>
+    <string name="memory_monitor">Giám sát bộ nhớ</string>
+    <string name="battery_monitor">Giám sát pin</string>
+    <string name="low_memory">Bộ nhớ thấp</string>
+    <string name="memory_threshold">Ngưỡng bộ nhớ</string>
+    <string name="cached">Đã lưu đệm</string>
+    <string name="swap">Swap</string>
+    <string name="thermal_status">Trạng thái nhiệt</string>
+    <string name="thermal_none">Bình thường</string>
+    <string name="thermal_light">Nhẹ</string>
+    <string name="thermal_moderate">Trung bình</string>
+    <string name="thermal_severe">Nặng</string>
+    <string name="thermal_critical">Nguy hiểm</string>
+    <string name="thermal_emergency">Khẩn cấp</string>
+    <string name="thermal_shutdown">Tắt máy</string>
 </resources>

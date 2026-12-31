@@ -6,13 +6,9 @@ import android.hardware.SensorManager
 import com.lkonlesoft.displayinfo.R
 import com.lkonlesoft.displayinfo.helper.dc.DeviceInfo
 
-class SensorUtils(private val context: Context) {
-
-    private val sensorManager by lazy {
-        context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
-    }
-
-    private val allSensors by lazy { sensorManager.getSensorList(Sensor.TYPE_ALL) }
+class SensorUtils(context: Context) {
+    private val sensorManager = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
+    private val allSensors = sensorManager.getSensorList(Sensor.TYPE_ALL)
 
     fun getSensorList(): List<Sensor> = allSensors
 

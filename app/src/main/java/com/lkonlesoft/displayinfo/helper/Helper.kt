@@ -21,6 +21,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.IconCompat
+import androidx.navigation.NavController
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import java.io.BufferedReader
 import java.io.InputStream
 import java.io.InputStreamReader
@@ -153,4 +155,12 @@ fun createTintedIconCompat(
     drawable.draw(canvas)
 
     return IconCompat.createWithBitmap(bitmap)
+}
+
+fun NavController.navigateTo(route: String) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
 }

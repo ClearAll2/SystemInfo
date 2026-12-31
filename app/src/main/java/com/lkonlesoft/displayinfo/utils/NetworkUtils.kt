@@ -42,18 +42,10 @@ class NetworkUtils(private val context: Context) {
     private var lastRxBytes: Long = -1L
     private var lastTxBytes: Long = -1L
     private var lastTimeMillis: Long = 0L
+    private val connectivityManager = context.getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
+    private val telephonyManager = context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+    private val wifiManager = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
 
-    private val connectivityManager by lazy {
-        context.getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
-    }
-
-    private val telephonyManager by lazy {
-        context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
-    }
-
-    private val wifiManager by lazy {
-        context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-    }
 
     fun getDetailsInfo(): List<DeviceInfo>{
         val netInfo = getNetInfo()

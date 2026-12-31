@@ -7,14 +7,9 @@ import com.lkonlesoft.displayinfo.R
 import com.lkonlesoft.displayinfo.helper.dc.AppInfo
 import com.lkonlesoft.displayinfo.helper.dc.DeviceInfo
 
-class PackageUtils(private val context: Context) {
-    private val pm by lazy {
-        context.packageManager
-    }
-
-    private val packages by lazy {
-        pm.getInstalledPackages(PackageManager.GET_META_DATA)
-    }
+class PackageUtils(context: Context) {
+    private val pm = context.packageManager
+    private val packages = pm.getInstalledPackages(PackageManager.GET_META_DATA)
 
     fun getAppCountDetails(): List<DeviceInfo> {
         val appCount = packages.size

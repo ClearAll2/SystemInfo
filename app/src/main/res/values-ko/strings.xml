@@ -467,4 +467,18 @@
     <string name="show_labels_details">이 옵션은 디스플레이의 최소 DPI 및 글꼴 배율 설정에 의해 무시됩니다</string>
     <string name="is_emulator">에뮬레이터 여부</string>
     <string name="page_size">페이지 크기</string>
+    <string name="memory_monitor">메모리 모니터</string>
+    <string name="battery_monitor">배터리 모니터</string>
+    <string name="low_memory">메모리 부족</string>
+    <string name="memory_threshold">메모리 임계값</string>
+    <string name="cached">캐시됨</string>
+    <string name="swap">스왑</string>
+    <string name="thermal_status">발열 상태</string>
+    <string name="thermal_none">정상</string>
+    <string name="thermal_light">경미함</string>
+    <string name="thermal_moderate">보통</string>
+    <string name="thermal_severe">심함</string>
+    <string name="thermal_critical">위험</string>
+    <string name="thermal_emergency">긴급</string>
+    <string name="thermal_shutdown">종료</string>
 </resources>

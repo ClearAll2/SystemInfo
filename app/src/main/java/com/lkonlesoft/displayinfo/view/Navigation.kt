@@ -33,7 +33,9 @@ import com.lkonlesoft.displayinfo.view.module.SensorsScreen
 import com.lkonlesoft.displayinfo.view.module.StorageScreen
 import com.lkonlesoft.displayinfo.view.module.SystemScreen
 import com.lkonlesoft.displayinfo.view.module.TestScreen
+import com.lkonlesoft.displayinfo.view.monitors.BatteryMonitorScreen
 import com.lkonlesoft.displayinfo.view.monitors.CpuMonitorScreen
+import com.lkonlesoft.displayinfo.view.monitors.MemoryMonitorScreen
 import com.lkonlesoft.displayinfo.view.monitors.NetworkMonitorScreen
 import com.lkonlesoft.displayinfo.view.test.AccelerometerTestScreen
 import com.lkonlesoft.displayinfo.view.test.ColorTestScreen
@@ -201,7 +203,10 @@ fun MainNavigation(
                 paddingValues = paddingValues,
                 longPressCopy = longPressCopy,
                 copyTitle = copyTitle,
-                showNotice = showNotice
+                showNotice = showNotice,
+                onBatteryMonitorClick = {
+                    navController.navigate(NavigationItem.BatteryMonitor.route)
+                }
             )
         }
         composable(
@@ -214,7 +219,10 @@ fun MainNavigation(
             MemoryScreen(
                 paddingValues = paddingValues,
                 longPressCopy = longPressCopy,
-                copyTitle = copyTitle
+                copyTitle = copyTitle,
+                onMemoryMonitorClick = {
+                    navController.navigate(NavigationItem.MemoryMonitor.route)
+                }
             )
         }
         composable(
@@ -423,6 +431,24 @@ fun MainNavigation(
                 }
             )) {
             NetworkMonitorScreen(paddingValues = paddingValues)
+        }
+        composable(
+            route = NavigationItem.MemoryMonitor.route,
+            deepLinks = listOf(
+                navDeepLink {
+                    uriPattern = "si://info/${NavigationItem.MemoryMonitor.route}"
+                }
+            )) {
+            MemoryMonitorScreen(paddingValues = paddingValues)
+        }
+        composable(
+            route = NavigationItem.BatteryMonitor.route,
+            deepLinks = listOf(
+                navDeepLink {
+                    uriPattern = "si://info/${NavigationItem.BatteryMonitor.route}"
+                }
+            )) {
+            BatteryMonitorScreen(paddingValues = paddingValues)
         }
     }
 }

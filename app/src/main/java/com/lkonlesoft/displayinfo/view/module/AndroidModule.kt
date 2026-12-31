@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -28,11 +27,14 @@ import com.lkonlesoft.displayinfo.view.components.HeaderForDashboard
 import com.lkonlesoft.displayinfo.view.components.HeaderLine
 import com.lkonlesoft.displayinfo.view.components.IndividualLine
 import com.lkonlesoft.displayinfo.view.components.staggeredHeader
+import org.koin.compose.koinInject
 
 @Composable
-fun AndroidDashboard(onClick: () -> Unit) {
-    val context = LocalContext.current
-    val listInfo = remember { AndroidUtils(context).getDashboardData() }
+fun AndroidDashboard(
+    androidUtils: AndroidUtils = koinInject(),
+    onClick: () -> Unit
+) {
+    val listInfo = remember { androidUtils.getDashboardData() }
     CardDashboard(
         onClick = onClick
     ) {
@@ -53,10 +55,13 @@ fun AndroidDashboard(onClick: () -> Unit) {
 }
 
 @Composable
-fun AndroidScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: PaddingValues) {
-    val context = LocalContext.current
+fun AndroidScreen(
+    androidUtils: AndroidUtils = koinInject(),
+    longPressCopy: Boolean,
+    copyTitle: Boolean,
+    paddingValues: PaddingValues
+) {
     val layoutDirection = LocalLayoutDirection.current
-    val androidUtils = remember { AndroidUtils(context) }
     val androidInfoList = remember {
         androidUtils.getAndroidInfo()
     }

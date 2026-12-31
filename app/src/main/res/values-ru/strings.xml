@@ -467,4 +467,18 @@
     <string name="show_labels_details">Этот параметр игнорируется настройками минимального DPI и масштаба шрифта экрана</string>
     <string name="is_emulator">Это эмулятор</string>
     <string name="page_size">Размер страницы</string>
+    <string name="memory_monitor">Монитор памяти</string>
+    <string name="battery_monitor">Монитор батареи</string>
+    <string name="low_memory">Мало памяти</string>
+    <string name="memory_threshold">Порог памяти</string>
+    <string name="cached">Кэшировано</string>
+    <string name="swap">Подкачка</string>
+    <string name="thermal_status">Тепловое состояние</string>
+    <string name="thermal_none">Норма</string>
+    <string name="thermal_light">Лёгкий</string>
+    <string name="thermal_moderate">Умеренный</string>
+    <string name="thermal_severe">Высокий</string>
+    <string name="thermal_critical">Критический</string>
+    <string name="thermal_emergency">Экстренный</string>
+    <string name="thermal_shutdown">Отключение</string>
 </resources>

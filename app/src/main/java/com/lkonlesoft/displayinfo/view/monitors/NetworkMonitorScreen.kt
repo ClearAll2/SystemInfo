@@ -32,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -43,17 +42,18 @@ import com.lkonlesoft.displayinfo.R
 import com.lkonlesoft.displayinfo.utils.NetworkTrafficSnapshot
 import com.lkonlesoft.displayinfo.utils.NetworkUtils
 import com.lkonlesoft.displayinfo.view.components.LiveChart
-import com.lkonlesoft.displayinfo.view.components.staggeredHeader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
-fun NetworkMonitorScreen(paddingValues: PaddingValues) {
-    val context = LocalContext.current
+fun NetworkMonitorScreen(
+    networkUtils: NetworkUtils = koinInject(),
+    paddingValues: PaddingValues
+) {
     val layoutDirection = LocalLayoutDirection.current
-    val networkUtils = remember { NetworkUtils(context) }
     var snapshot by remember { mutableStateOf<NetworkTrafficSnapshot?>(null) }
     var refreshInterval by remember { mutableLongStateOf(1000L) }
     val downloadHistory = remember { mutableStateOf(listOf<Float>()) }
@@ -100,9 +100,6 @@ fun NetworkMonitorScreen(paddingValues: PaddingValues) {
         horizontalArrangement = Arrangement.spacedBy(20.dp),
         verticalItemSpacing = 16.dp
     ) {
-        staggeredHeader {
-            Spacer(modifier = Modifier.height(12.dp))
-        }
         item {
             Card(
                 colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),

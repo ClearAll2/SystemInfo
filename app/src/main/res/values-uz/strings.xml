@@ -479,4 +479,18 @@
     <string name="show_labels_details">Ushbu parametr ekranning eng kichik DPI va shrift miqyosi sozlamalari tomonidan e\'tiborsiz qoldiriladi</string>
     <string name="is_emulator">Emulyatormi</string>
     <string name="page_size">Sahifa oʻlchami</string>
+    <string name="memory_monitor">Xotira monitori</string>
+    <string name="battery_monitor">Batareya monitori</string>
+    <string name="low_memory">Kam xotira</string>
+    <string name="memory_threshold">Xotira chegarasi</string>
+    <string name="cached">Keshlangan</string>
+    <string name="swap">Swap</string>
+    <string name="thermal_status">Harorat holati</string>
+    <string name="thermal_none">Meʼyorida</string>
+    <string name="thermal_light">Yengil</string>
+    <string name="thermal_moderate">Oʻrtacha</string>
+    <string name="thermal_severe">Yuqori</string>
+    <string name="thermal_critical">Jiddiy</string>
+    <string name="thermal_emergency">Favqulodda</string>
+    <string name="thermal_shutdown">Oʻchirish</string>
 </resources>

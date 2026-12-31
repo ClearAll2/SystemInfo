@@ -5,17 +5,18 @@ import android.content.res.Resources
 import android.graphics.Rect
 import android.hardware.display.DisplayManager
 import android.os.Build
-import androidx.annotation.RequiresApi
+import android.view.Display
 import androidx.window.layout.WindowMetricsCalculator
 import com.lkonlesoft.displayinfo.R
 import com.lkonlesoft.displayinfo.helper.dc.DeviceInfo
 import com.lkonlesoft.displayinfo.helper.dc.DisplayInfo
 import kotlin.math.hypot
 
-class DisplayUtils(private val context: Context, private val resources: Resources) {
-    private val calculator by lazy { WindowMetricsCalculator.getOrCreate() }
-    private val displayManager by lazy { context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager }
-    private val bounds: Rect by lazy { calculator.computeMaximumWindowMetrics(context).bounds }
+class DisplayUtils(private val context: Context) {
+    private val resources: Resources = context.applicationContext.resources
+    private val calculator =  WindowMetricsCalculator.getOrCreate()
+    private val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+    private val bounds: Rect = calculator.computeMaximumWindowMetrics(context).bounds
 
     private fun getDensity(): Float = resources.displayMetrics.density
     private fun getScreenDpi(): Int = resources.displayMetrics.densityDpi
@@ -27,8 +28,7 @@ class DisplayUtils(private val context: Context, private val resources: Resource
     private fun getHeightDp(): Int = (getHeightPx() / getDensity()).toInt()
     private fun getSmallestDp(): Int = minOf(getWidthDp(), getHeightDp())
 
-    @RequiresApi(Build.VERSION_CODES.R)
-    private fun getDisplayRefreshRate(): Int = context.display.refreshRate.toInt()
+    private fun getDisplayRefreshRate(): Int = displayManager.getDisplay(Display.DEFAULT_DISPLAY)?.refreshRate?.toInt() ?: 60
 
     fun getAllDisplayDetails(): List<List<DeviceInfo>> {
         val displays = displayManager.getDisplays(null)
@@ -53,8 +53,8 @@ class DisplayUtils(private val context: Context, private val resources: Resource
                 heightPx = metrics.heightPixels.toString(),
                 widthPx = metrics.widthPixels.toString(),
                 touch = if (resources.configuration.touchscreen == 1) context.getString(R.string.no_touch) else context.getString(R.string.finger),
-                hasHdr = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) display.isHdr else false,
-                hasWCG = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) display.isWideColorGamut else false,
+                hasHdr = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && display.isHdr,
+                hasWCG = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && display.isWideColorGamut,
                 type = display.name,
                 rr = display.refreshRate.toInt().toString(),
                 modes = display.supportedModes.joinToString("\n") { "${it.physicalWidth} x ${it.physicalHeight} @ ${it.refreshRate.toInt()} Hz" }
@@ -64,7 +64,7 @@ class DisplayUtils(private val context: Context, private val resources: Resource
     }
 
 
-    private fun calculateScreenSizeForDisplay(display: android.view.Display): String {
+    private fun calculateScreenSizeForDisplay(display: Display): String {
         val metrics = android.util.DisplayMetrics()
         @Suppress("DEPRECATION")
         display.getRealMetrics(metrics)
@@ -113,12 +113,7 @@ class DisplayUtils(private val context: Context, private val resources: Resource
     }
 
     fun getDashboardData(): List<DeviceInfo> = listOf(
-        DeviceInfo(
-            R.string.refresh_rate,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) getDisplayRefreshRate()
-                .toString() else "60",
-            " Hz"
-        ),
+        DeviceInfo(R.string.refresh_rate, getDisplayRefreshRate().toString(), " Hz"),
         DeviceInfo(R.string.display_pixels, "${getHeightPx()} x ${getWidthPx()}"),
         DeviceInfo(R.string.size, "%.2f".format(calculateScreenSizeInInches()), "\""),
         DeviceInfo(R.string.smallest_dp, getSmallestDp().toString()),

@@ -79,6 +79,7 @@ import androidx.navigation.compose.rememberNavController
 import com.lkonlesoft.displayinfo.R
 import com.lkonlesoft.displayinfo.helper.buildDetailsSubTextSetting
 import com.lkonlesoft.displayinfo.helper.createTintedIconCompat
+import com.lkonlesoft.displayinfo.helper.navigateTo
 import com.lkonlesoft.displayinfo.`object`.NavigationItem
 import com.lkonlesoft.displayinfo.ui.theme.ScreenInfoTheme
 import com.lkonlesoft.displayinfo.view.components.BigTile
@@ -217,7 +218,9 @@ fun MainContext(settings: SettingsViewModel){
             NavigationItem.AccelerometerTest,
             NavigationItem.GpsTest,
             NavigationItem.CPUMonitor,
-            NavigationItem.NetworkMonitor
+            NavigationItem.NetworkMonitor,
+            NavigationItem.MemoryMonitor,
+            NavigationItem.BatteryMonitor
         )
     }
     val showControlBars by remember(currentRoute) {
@@ -366,7 +369,7 @@ fun MainContext(settings: SettingsViewModel){
                             hazeState = hazeState,
                             currentRoute = currentRoute,
                             showTabName = showTabName,
-                            onRouteSelected = { route -> navController.navigate(route) }
+                            onRouteSelected = { route -> navController.navigateTo(route) }
                         )
                     }
                 }

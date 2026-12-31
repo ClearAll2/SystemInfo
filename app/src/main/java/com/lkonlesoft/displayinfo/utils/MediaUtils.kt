@@ -14,14 +14,8 @@ import kotlinx.coroutines.withContext
 import java.util.UUID
 
 class MediaUtils(private val context: Context) {
-
-    private val audioManager by lazy {
-        context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-    }
-
-    val packageManager: PackageManager by lazy {
-        context.packageManager
-    }
+    private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    val packageManager: PackageManager = context.packageManager
 
     suspend fun getWidevineInfo(): List<DeviceInfo> = withContext(Dispatchers.IO) {
         val widevineUUID = UUID.fromString(context.getString(R.string.widevineUUID))
@@ -41,13 +35,13 @@ class MediaUtils(private val context: Context) {
         try {
             val mediaDrm = MediaDrm(widevineUUID)
 
-            for (prop in customProps) {
+            for ((key) in customProps) {
                 val value = try {
-                    mediaDrm.getPropertyString(prop.key)
+                    mediaDrm.getPropertyString(key)
                 } catch (_: Exception) {
                     context.getString(R.string.n_a)
                 }
-                info[prop.key] = value
+                info[key] = value
             }
 
             val uniqueId = try {
@@ -95,13 +89,13 @@ class MediaUtils(private val context: Context) {
             try {
                 val mediaDrm = MediaDrm(clearKeyUUID)
 
-                for (prop in customProps) {
+                for ((key) in customProps) {
                     val value = try {
-                        mediaDrm.getPropertyString(prop.key)
+                        mediaDrm.getPropertyString(key)
                     } catch (_: Exception) {
                         context.getString(R.string.n_a)
                     }
-                    info[prop.key] = value
+                    info[key] = value
                 }
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -161,12 +155,7 @@ class MediaUtils(private val context: Context) {
     }
 
     private fun hasUnprocessedSupport(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            audioManager.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED)
-                ?.toBoolean() ?: false
-        } else {
-            false
-        }
+        return audioManager.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED) ?.toBoolean() ?: false
     }
 
     private fun getSupportedAudioCodecs(): List<String> {

@@ -14,23 +14,22 @@ import com.lkonlesoft.displayinfo.R
 import com.lkonlesoft.displayinfo.helper.dc.DeviceInfo
 import java.io.File
 
+data class MemorySnapshot(
+    val totalMb: Long,
+    val availableMb: Long,
+    val usedMb: Long,
+    val usagePercent: Float,
+    val lowMemory: Boolean,
+    val thresholdMb: Long,
+    val cachedMb: Long = -1L,
+    val swapTotalMb: Long = -1L,
+    val swapUsedMb: Long = -1L
+)
+
 class StorageUtils (private val context: Context) {
-
-    private val am by lazy {
-        context.applicationContext.getSystemService(ACTIVITY_SERVICE) as ActivityManager
-    }
-
-    private val storageStatsManager by lazy {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            context.getSystemService(STORAGE_STATS_SERVICE) as StorageStatsManager
-        } else {
-            null
-        }
-    }
-
-    private val info by lazy {
-        ActivityManager.MemoryInfo()
-    }
+    private val am = context.applicationContext.getSystemService(ACTIVITY_SERVICE) as ActivityManager
+    private val storageStatsManager = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) context.getSystemService(STORAGE_STATS_SERVICE) as StorageStatsManager else null
+    private val info = ActivityManager.MemoryInfo()
 
     fun getRAMInfo(): List<DeviceInfo>{
         val totalRAM = getTotalRAM()
@@ -92,6 +91,55 @@ class StorageUtils (private val context: Context) {
     fun getUsedRAM(): Long {
         am.getMemoryInfo(info)
         return (info.totalMem - info.availMem) / 1024 / 1024 // MB
+    }
+
+    fun getMemorySnapshot(): MemorySnapshot {
+        am.getMemoryInfo(info)
+        val totalMb = info.totalMem / (1024L * 1024L)
+        val availableMb = info.availMem / (1024L * 1024L)
+        val usedMb = (totalMb - availableMb).coerceAtLeast(0L)
+        val usagePercent = if (totalMb > 0L) (usedMb.toFloat() / totalMb.toFloat()) * 100f else 0f
+        val thresholdMb = info.threshold / (1024L * 1024L)
+
+        var cachedMb = -1L
+        var swapTotalMb = -1L
+        var swapFreeMb = -1L
+
+        try {
+            File("/proc/meminfo").useLines { lines ->
+                lines.forEach { line ->
+                    when {
+                        line.startsWith("Cached:") -> cachedMb = parseMemInfoKb(line) / 1024L
+                        line.startsWith("SwapTotal:") -> swapTotalMb = parseMemInfoKb(line) / 1024L
+                        line.startsWith("SwapFree:") -> swapFreeMb = parseMemInfoKb(line) / 1024L
+                    }
+                }
+            }
+        } catch (_: Exception) {
+            // Restricted on some devices; fall back to -1L
+        }
+
+        val swapUsedMb = if (swapTotalMb >= 0L && swapFreeMb >= 0L) {
+            (swapTotalMb - swapFreeMb).coerceAtLeast(0L)
+        } else {
+            -1L
+        }
+
+        return MemorySnapshot(
+            totalMb = totalMb,
+            availableMb = availableMb,
+            usedMb = usedMb,
+            usagePercent = usagePercent,
+            lowMemory = info.lowMemory,
+            thresholdMb = thresholdMb,
+            cachedMb = cachedMb,
+            swapTotalMb = swapTotalMb,
+            swapUsedMb = swapUsedMb
+        )
+    }
+
+    private fun parseMemInfoKb(line: String): Long {
+        return line.substringAfter(":").trim().split(Regex("\\s+")).firstOrNull()?.toLongOrNull() ?: -1L
     }
 
     /*fun getRAMVendor(): String? {

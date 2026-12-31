@@ -67,14 +67,17 @@ import com.lkonlesoft.displayinfo.view.components.HeaderForDashboard
 import com.lkonlesoft.displayinfo.view.components.HeaderLine
 import com.lkonlesoft.displayinfo.view.components.IndividualLine
 import kotlinx.coroutines.delay
+import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
 
 @Composable
-fun BluetoothDashboard(intervalMillis: Long = 5000L,onClick: () -> Unit) {
+fun BluetoothDashboard(
+    bluetoothUtils: BluetoothUtils = koinInject(),
+    intervalMillis: Long = 5000L,
+    onClick: () -> Unit) {
     val context = LocalContext.current
     var refreshKey by remember { mutableIntStateOf(0) }
-    val bluetoothUtils = remember { BluetoothUtils(context) }
     val hasBluetoothPermission by remember(refreshKey)  {
         mutableStateOf(
             Build.VERSION.SDK_INT < Build.VERSION_CODES.S || ContextCompat.checkSelfPermission(
@@ -121,14 +124,17 @@ fun BluetoothDashboard(intervalMillis: Long = 5000L,onClick: () -> Unit) {
 }
 
 @Composable
-fun ConnectivityScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: PaddingValues) {
+fun ConnectivityScreen(
+    bluetoothUtils: BluetoothUtils = koinInject(),
+    longPressCopy: Boolean,
+    copyTitle: Boolean,
+    paddingValues: PaddingValues) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val layoutDirection = LocalLayoutDirection.current
     var refreshKey by remember { mutableIntStateOf(0) }
     var refreshKey2 by remember { mutableIntStateOf(0) }
     var showWarningPopup by remember { mutableStateOf(false) }
-    val bluetoothUtils = remember { BluetoothUtils(context) }
     val hasBluetoothPermission = remember(refreshKey)  {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.S || ContextCompat.checkSelfPermission(
             context,

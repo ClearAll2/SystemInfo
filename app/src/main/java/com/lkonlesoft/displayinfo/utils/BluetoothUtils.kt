@@ -14,12 +14,8 @@ import com.lkonlesoft.displayinfo.helper.dc.BondedDeviceInfo
 import com.lkonlesoft.displayinfo.helper.dc.DeviceInfo
 
 class BluetoothUtils(private val context: Context) {
-    private val bluetoothManager by lazy {
-        context.getSystemService(BluetoothManager::class.java)
-    }
-    private val bluetoothAdapter by lazy {
-        bluetoothManager?.adapter
-    }
+    private val bluetoothManager = context.getSystemService(BluetoothManager::class.java)
+    private val bluetoothAdapter = bluetoothManager?.adapter
 
     private val connectionState = mapOf (
         BluetoothProfile.STATE_CONNECTED to context.getString(R.string.connected),
@@ -93,31 +89,11 @@ class BluetoothUtils(private val context: Context) {
         val multiAdvertise = bluetoothAdapter?.isMultipleAdvertisementSupported ?: false
         val offloadFiltering = bluetoothAdapter?.isOffloadedFilteringSupported ?: false
         val offloadScanning = bluetoothAdapter?.isOffloadedScanBatchingSupported ?: false
-        val lePeriodicAdvertise = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            bluetoothAdapter?.isLePeriodicAdvertisingSupported ?: false
-        } else {
-            false
-        }
-        val leExtendedAdvertise = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            bluetoothAdapter?.isLeExtendedAdvertisingSupported ?: false
-        } else {
-            false
-        }
-        val le2MPhy = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            bluetoothAdapter?.isLe2MPhySupported ?: false
-        } else {
-            false
-        }
-        val leCodedPhy = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            bluetoothAdapter?.isLeCodedPhySupported ?: false
-        } else {
-            false
-        }
-        val leAudio = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            bluetoothAdapter?.isLeAudioSupported == BluetoothStatusCodes.FEATURE_SUPPORTED
-        } else {
-            false
-        }
+        val lePeriodicAdvertise = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && bluetoothAdapter?.isLePeriodicAdvertisingSupported ?: false
+        val leExtendedAdvertise = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && bluetoothAdapter?.isLeExtendedAdvertisingSupported ?: false
+        val le2MPhy = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && bluetoothAdapter?.isLe2MPhySupported ?: false
+        val leCodedPhy = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && bluetoothAdapter?.isLeCodedPhySupported ?: false
+        val leAudio = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && bluetoothAdapter?.isLeAudioSupported == BluetoothStatusCodes.FEATURE_SUPPORTED
         return listOf(
             DeviceInfo(R.string.bl_multiple_advertise, if (multiAdvertise) context.getString(R.string.supported) else context.getString(R.string.not_supported)),
             DeviceInfo(R.string.bl_offloaded_filtering, if (offloadFiltering) context.getString(R.string.supported) else context.getString(R.string.not_supported)),
@@ -135,7 +111,7 @@ class BluetoothUtils(private val context: Context) {
     fun getDeviceData(): List<List<DeviceInfo>> {
         if (bluetoothAdapter == null || !isEnabled())
             return emptyList()
-        val devices = bluetoothAdapter?.bondedDevices ?: emptySet()
+        val devices = bluetoothAdapter.bondedDevices ?: emptySet()
         if (devices.isEmpty())
             return emptyList()
         val deviceList = mutableListOf<BondedDeviceInfo>()

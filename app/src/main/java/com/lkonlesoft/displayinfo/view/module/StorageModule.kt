@@ -21,11 +21,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,9 +40,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lkonlesoft.displayinfo.R
@@ -55,13 +60,16 @@ import com.lkonlesoft.displayinfo.view.components.header
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
-fun MemoryDashBoard(intervalMillis: Long = 5000L, onClick: () -> Unit) {
-    val context = LocalContext.current
+fun MemoryDashBoard(
+    storageUtils: StorageUtils = koinInject(),
+    intervalMillis: Long = 5000L,
+    onClick: () -> Unit
+) {
     var refreshKey by remember { mutableIntStateOf(0) }
-    val storageUtils = remember { StorageUtils(context) }
     val ramInfoList = remember (refreshKey) { storageUtils.getRAMInfo() }
     val detailsInfo = remember(ramInfoList) { ramInfoList.filter { it.type != 1 } }
 
@@ -101,9 +109,11 @@ fun MemoryDashBoard(intervalMillis: Long = 5000L, onClick: () -> Unit) {
 }
 
 @Composable
-fun StorageDashboard(intervalMillis: Long = 60000L, onClick: () -> Unit) {
-    val context = LocalContext.current
-    val storageUtils = remember { StorageUtils(context) }
+fun StorageDashboard(
+    storageUtils: StorageUtils = koinInject(),
+    intervalMillis: Long = 60000L,
+    onClick: () -> Unit
+) {
     var internalStorageStats by remember { mutableStateOf<List<DeviceInfo>>(emptyList()) }
     val detailsInfo = remember(internalStorageStats) { internalStorageStats.filter { it != internalStorageStats.first() } }
     // Auto-refresh every 60 seconds
@@ -148,11 +158,15 @@ fun StorageDashboard(intervalMillis: Long = 60000L, onClick: () -> Unit) {
 }
 
 @Composable
-fun MemoryScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: PaddingValues) {
-    val context = LocalContext.current
+fun MemoryScreen(
+    storageUtils: StorageUtils = koinInject(),
+    longPressCopy: Boolean,
+    copyTitle: Boolean,
+    paddingValues: PaddingValues,
+    onMemoryMonitorClick: () -> Unit = {}
+) {
     val layoutDirection = LocalLayoutDirection.current
     var refreshKey by remember { mutableIntStateOf(0) }
-    val storageUtils = remember { StorageUtils(context) }
     val ramInfo = remember(refreshKey) { storageUtils.getRAMInfo() }
     val filteredRamInfo = remember(ramInfo) { ramInfo.filter { it != ramInfo.first() } }
     // Auto-refresh every 2 seconds
@@ -192,6 +206,18 @@ fun MemoryScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: Padd
                         isLast = filteredRamInfo.last() == it
                     )
                 }
+                FilledTonalButton(
+                    modifier = Modifier.padding(top = 8.dp),
+                    shapes = ButtonDefaults.shapes(),
+                    onClick = onMemoryMonitorClick
+                ) {
+                    Text(stringResource(R.string.memory_monitor))
+                    Icon(
+                        modifier = Modifier.padding(start = 8.dp),
+                        imageVector = ImageVector.vectorResource(R.drawable.open_in_new_24px),
+                        contentDescription = null
+                    )
+                }
             }
         }
         header {
@@ -202,11 +228,14 @@ fun MemoryScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: Padd
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun StorageScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: PaddingValues) {
-    val context = LocalContext.current
+fun StorageScreen(
+    storageUtils: StorageUtils = koinInject(),
+    longPressCopy: Boolean,
+    copyTitle: Boolean,
+    paddingValues: PaddingValues
+) {
     val layoutDirection = LocalLayoutDirection.current
     var isLoading by remember { mutableStateOf(true) }
-    val storageUtils = remember { StorageUtils(context) }
     var internalStorageStats by remember { mutableStateOf<List<DeviceInfo>>(emptyList()) }
     val detailsInternal = remember(internalStorageStats) { internalStorageStats.filter { it != internalStorageStats.first() } }
     var externalStorageStats by remember { mutableStateOf<List<DeviceInfo>>(emptyList()) }

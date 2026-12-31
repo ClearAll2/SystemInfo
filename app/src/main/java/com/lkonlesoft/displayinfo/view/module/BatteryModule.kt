@@ -16,11 +16,10 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -68,14 +67,17 @@ import com.lkonlesoft.displayinfo.view.components.IndividualLine
 import com.lkonlesoft.displayinfo.view.components.staggeredHeader
 import com.lkonlesoft.displayinfo.widget.BatteryWidgetReceiver
 import kotlinx.coroutines.delay
+import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 @Composable
-fun BatteryDashboard(intervalMillis: Long = 2000L,onClick: () -> Unit) {
-    val context = LocalContext.current
+fun BatteryDashboard(
+    batteryUtils: BatteryUtils = koinInject(),
+    intervalMillis: Long = 2000L,
+    onClick: () -> Unit
+) {
     var refreshKey by remember { mutableIntStateOf(0) }
-    val batteryUtils = remember { BatteryUtils(context) }
     val infoList = remember(refreshKey) { batteryUtils.getDashboardData() }
     val batteryLevel = remember(infoList) { infoList.first()  }
     val batteryDetails = remember(infoList) { infoList.filter { it != infoList.first() } }
@@ -112,16 +114,17 @@ fun BatteryDashboard(intervalMillis: Long = 2000L,onClick: () -> Unit) {
 
 @Composable
 fun BatteryScreen(
+    batteryUtils: BatteryUtils = koinInject(),
     longPressCopy: Boolean,
     copyTitle: Boolean,
     showNotice: Boolean,
     paddingValues: PaddingValues,
+    onBatteryMonitorClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val resource = LocalResources.current
     val layoutDirection = LocalLayoutDirection.current
     var refreshKey by remember { mutableIntStateOf(0) }
-    val batteryUtils = remember { BatteryUtils(context) }
     val generalData = remember(refreshKey) { batteryUtils.getGeneralData() }
     val batteryLevel = remember(generalData) { generalData.first() }
     val batteryDetails = remember(generalData) { generalData.filter { it != generalData.first() } }
@@ -222,12 +225,11 @@ fun BatteryScreen(
                             isLast = isLast
                         )
                     }
-                    AnimatedVisibility (isCharging,
-                        enter = fadeIn(tween(500)) + scaleIn(),
-                        exit = fadeOut(tween(500)) + scaleOut()
-                    ) {
+                    FlowRow(modifier = Modifier.padding(top = 8.dp),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
                         FilledTonalButton(
-                            modifier = Modifier.padding(top = 8.dp),
                             shapes = ButtonDefaults.shapes(),
                             onClick = {
                                 try {
@@ -241,6 +243,17 @@ fun BatteryScreen(
                                 }
                             }) {
                             Text(stringResource(R.string.screensaver))
+                            Icon(
+                                modifier = Modifier.padding(start = 8.dp),
+                                imageVector = ImageVector.vectorResource(R.drawable.open_in_new_24px),
+                                contentDescription = null
+                            )
+                        }
+                        FilledTonalButton(
+                            shapes = ButtonDefaults.shapes(),
+                            onClick = onBatteryMonitorClick
+                        ) {
+                            Text(stringResource(R.string.battery_monitor))
                             Icon(
                                 modifier = Modifier.padding(start = 8.dp),
                                 imageVector = ImageVector.vectorResource(R.drawable.open_in_new_24px),

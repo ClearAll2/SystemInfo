@@ -21,9 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,14 +35,16 @@ import com.lkonlesoft.displayinfo.view.components.HeaderLine
 import com.lkonlesoft.displayinfo.view.components.IndividualLine
 import com.lkonlesoft.displayinfo.view.components.staggeredHeader
 import kotlinx.coroutines.delay
+import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
-fun DisplayDashboard(intervalMillis: Long = 1000L,onClick: () -> Unit) {
-    val context = LocalContext.current
-    val resources = LocalResources.current
+fun DisplayDashboard(
+    displayUtils: DisplayUtils = koinInject(),
+    intervalMillis: Long = 1000L,
+    onClick: () -> Unit
+) {
     var refreshKey by remember { mutableIntStateOf(0) }
-    val displayUtils = remember { DisplayUtils(context, resources) }
     val infoList = remember(refreshKey) { displayUtils.getDashboardData() }
     val refreshRate = remember(infoList) { infoList.first() }
     val detailsList = remember(infoList) { infoList.filter { it != infoList.first() } }
@@ -76,12 +76,14 @@ fun DisplayDashboard(intervalMillis: Long = 1000L,onClick: () -> Unit) {
 }
 
 @Composable
-fun DisplayScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: PaddingValues) {
-    val context = LocalContext.current
-    val resources = LocalResources.current
+fun DisplayScreen(
+    displayUtils: DisplayUtils = koinInject(),
+    longPressCopy: Boolean,
+    copyTitle: Boolean,
+    paddingValues: PaddingValues
+) {
     val layoutDirection = LocalLayoutDirection.current
     var refreshKey by remember { mutableIntStateOf(0) }
-    val displayUtils = remember { DisplayUtils(context, resources) }
     val infoList = remember(refreshKey) { displayUtils.getAllDisplayDetails() }
     LaunchedEffect(Unit) {
         while (true){

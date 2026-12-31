@@ -86,12 +86,15 @@ import com.lkonlesoft.displayinfo.view.components.nonScaledSp
 import com.lkonlesoft.displayinfo.view.components.staggeredHeader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.koin.compose.koinInject
 
 
 @Composable
-fun AppDashboard(onClick: () -> Unit) {
-    val context = LocalContext.current
-    val listInfo = PackageUtils(context).getAppCountDetails()
+fun AppDashboard(
+    packageUtils: PackageUtils = koinInject(),
+    onClick: () -> Unit
+) {
+    val listInfo = packageUtils.getAppCountDetails()
     CardDashboard(
         onClick = onClick
     ) {
@@ -113,7 +116,12 @@ fun AppDashboard(onClick: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun AppsScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: PaddingValues) {
+fun AppsScreen(
+    packageUtils: PackageUtils = koinInject(),
+    longPressCopy: Boolean,
+    copyTitle: Boolean,
+    paddingValues: PaddingValues
+) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
     val width = LocalWindowInfo.current.containerDpSize.width
@@ -173,8 +181,8 @@ fun AppsScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: Paddin
     }
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) {
-            allApps = PackageUtils(context).getAllPackages().sortedBy { it.name.lowercase() }
-            appCountInfo = PackageUtils(context).getAppCountDetails()
+            allApps = packageUtils.getAllPackages().sortedBy { it.name.lowercase() }
+            appCountInfo = packageUtils.getAppCountDetails()
             isLoading = false
         }
     }

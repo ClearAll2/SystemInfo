@@ -468,4 +468,18 @@
     <string name="show_labels_details">Diese Option wird von den kleinsten DPI- und Schriftgrößeneinstellungen des Displays ignoriert</string>
     <string name="is_emulator">Ist Emulator</string>
     <string name="page_size">Seitengröße</string>
+    <string name="memory_monitor">Speichermonitor</string>
+    <string name="battery_monitor">Akkumonitor</string>
+    <string name="low_memory">Wenig Speicher</string>
+    <string name="memory_threshold">Speicherschwellenwert</string>
+    <string name="cached">Zwischengespeichert</string>
+    <string name="swap">Swap</string>
+    <string name="thermal_status">Thermischer Status</string>
+    <string name="thermal_none">Normal</string>
+    <string name="thermal_light">Leicht</string>
+    <string name="thermal_moderate">Mäßig</string>
+    <string name="thermal_severe">Stark</string>
+    <string name="thermal_critical">Kritisch</string>
+    <string name="thermal_emergency">Notfall</string>
+    <string name="thermal_shutdown">Abschaltung</string>
 </resources>

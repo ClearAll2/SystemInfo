@@ -50,14 +50,15 @@ import com.lkonlesoft.displayinfo.view.components.HeaderForDashboard
 import com.lkonlesoft.displayinfo.view.components.HeaderLine
 import com.lkonlesoft.displayinfo.view.components.IndividualLine
 import com.lkonlesoft.displayinfo.view.components.staggeredHeader
+import org.koin.compose.koinInject
 
 
 @Composable
-fun CameraDashboard(onClick: () -> Unit) {
-    val context = LocalContext.current
-    val cameraCount = remember {
-        CameraUtils(context).getCameraCount()
-    }
+fun CameraDashboard(
+    cameraUtils: CameraUtils = koinInject(),
+    onClick: () -> Unit
+) {
+    val cameraCount = remember { cameraUtils.getCameraCount() }
     CardDashboard(
         onClick = onClick
     ) {
@@ -76,11 +77,16 @@ fun CameraDashboard(onClick: () -> Unit) {
 }
 
 @Composable
-fun CameraInfoScreen(paddingValues: PaddingValues, longPressCopy: Boolean, copyTitle: Boolean, showNotice: Boolean) {
+fun CameraInfoScreen(
+    cameraUtils: CameraUtils = koinInject(),
+    paddingValues: PaddingValues,
+    longPressCopy: Boolean,
+    copyTitle: Boolean,
+    showNotice: Boolean
+) {
     val context = LocalContext.current
     val layoutDirection = LocalLayoutDirection.current
     var refreshKey by remember { mutableIntStateOf(0) }
-    val cameraUtils = remember { CameraUtils(context) }
     var showWarningPopup by remember { mutableStateOf(false) }
     val hasCameraPermission = remember(refreshKey) {
         ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED

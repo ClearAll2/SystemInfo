@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Build
+import android.os.PowerManager
 import com.lkonlesoft.displayinfo.R
 import com.lkonlesoft.displayinfo.helper.dc.DeviceInfo
 import kotlin.math.abs
@@ -25,10 +26,8 @@ data class ChargingState(
 )
 
 class BatteryUtils (private val context: Context) {
-
-    private val batteryManager by lazy {
-        context.applicationContext.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
-    }
+    private val batteryManager = context.applicationContext.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
+    private val powerManager = context.applicationContext.getSystemService(Context.POWER_SERVICE) as PowerManager
 
     fun getBatteryCapacity(): Double {
         return try {
@@ -108,6 +107,22 @@ class BatteryUtils (private val context: Context) {
         return if (temp > 0) temp / 10f else -1f
     }
 
+    fun getThermalStatusString(): String {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return context.getString(R.string.n_a)
+        }
+        return when (powerManager.currentThermalStatus) {
+            PowerManager.THERMAL_STATUS_NONE -> context.getString(R.string.thermal_none)
+            PowerManager.THERMAL_STATUS_LIGHT -> context.getString(R.string.thermal_light)
+            PowerManager.THERMAL_STATUS_MODERATE -> context.getString(R.string.thermal_moderate)
+            PowerManager.THERMAL_STATUS_SEVERE -> context.getString(R.string.thermal_severe)
+            PowerManager.THERMAL_STATUS_CRITICAL -> context.getString(R.string.thermal_critical)
+            PowerManager.THERMAL_STATUS_EMERGENCY -> context.getString(R.string.thermal_emergency)
+            PowerManager.THERMAL_STATUS_SHUTDOWN -> context.getString(R.string.thermal_shutdown)
+            else -> context.getString(R.string.unknown)
+        }
+    }
+
     fun getBatteryCycleCount(intent: Intent? = null): Int {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             val batteryIntent = intent ?: getBatteryIntent()
@@ -183,7 +198,7 @@ class BatteryUtils (private val context: Context) {
 
     fun getChargingState(intent: Intent? = null): ChargingState {
         val batteryIntent = intent ?: getBatteryIntent()
-        val (minsTo80, minsTo100) = getEstimatedChargeTimes(batteryIntent)
+        val [minsTo80, minsTo100] = getEstimatedChargeTimes(batteryIntent)
         return ChargingState(
             isCharging = isCharging(batteryIntent),
             level = getBatteryPercentage(batteryIntent),

@@ -467,4 +467,18 @@
     <string name="show_labels_details">此选项会被屏幕的最小 DPI 和字体缩放设置忽略</string>
     <string name="is_emulator">是否为模拟器</string>
     <string name="page_size">页面大小</string>
+    <string name="memory_monitor">内存监控</string>
+    <string name="battery_monitor">电池监控</string>
+    <string name="low_memory">低内存</string>
+    <string name="memory_threshold">内存阈值</string>
+    <string name="cached">已缓存</string>
+    <string name="swap">交换空间</string>
+    <string name="thermal_status">温控状态</string>
+    <string name="thermal_none">正常</string>
+    <string name="thermal_light">轻度</string>
+    <string name="thermal_moderate">中度</string>
+    <string name="thermal_severe">严重</string>
+    <string name="thermal_critical">危急</string>
+    <string name="thermal_emergency">紧急</string>
+    <string name="thermal_shutdown">关机</string>
 </resources>

@@ -31,7 +31,9 @@ fun MonitorsScreen(navController: NavHostController, currentRoute: String?, padd
     val listTestScreen = remember {
         listOf(
             NavigationItem.CPUMonitor,
-            NavigationItem.NetworkMonitor
+            NavigationItem.NetworkMonitor,
+            NavigationItem.MemoryMonitor,
+            NavigationItem.BatteryMonitor
         )
     }
     LazyVerticalStaggeredGrid(

@@ -35,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -51,13 +50,15 @@ import com.lkonlesoft.displayinfo.view.components.staggeredHeader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
-fun CpuMonitorScreen(paddingValues: PaddingValues) {
-    val context = LocalContext.current
+fun CpuMonitorScreen(
+    socUtils: SocUtils = koinInject(),
+    paddingValues: PaddingValues
+) {
     val layoutDirection = LocalLayoutDirection.current
-    val socUtils = remember { SocUtils(context) }
     var cpuSnapshot by remember { mutableStateOf<CpuSnapshot?>(null) }
     var refreshInterval by remember { mutableLongStateOf(1000L) }
     val overallHistory = remember { mutableStateOf(listOf<Float>()) }

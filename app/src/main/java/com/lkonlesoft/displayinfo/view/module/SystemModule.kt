@@ -21,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -36,11 +35,14 @@ import com.lkonlesoft.displayinfo.view.components.IndividualLine
 import com.lkonlesoft.displayinfo.view.components.staggeredHeader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.koin.compose.koinInject
 
 @Composable
-fun SystemDashboard(onClick: () -> Unit) {
-    val context = LocalContext.current
-    val infoList = remember { SystemUtils(context).getDashboardData() }
+fun SystemDashboard(
+    systemUtils: SystemUtils = koinInject(),
+    onClick: () -> Unit
+) {
+    val infoList = remember { systemUtils.getDashboardData() }
     CardDashboard(
         onClick = onClick
     ) {
@@ -59,10 +61,13 @@ fun SystemDashboard(onClick: () -> Unit) {
 }
 
 @Composable
-fun SystemScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: PaddingValues) {
-    val context = LocalContext.current
+fun SystemScreen(
+    systemUtils: SystemUtils = koinInject(),
+    longPressCopy: Boolean,
+    copyTitle: Boolean,
+    paddingValues: PaddingValues
+) {
     val layoutDirection = LocalLayoutDirection.current
-    val systemUtils = remember { SystemUtils(context) }
     val deviceInfoList = remember { systemUtils.getDeviceData()}
     val deviceFeaturesList = remember { systemUtils.getDeviceFeatures() }
     val strongBoxInfo = remember { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) systemUtils.getStrongBoxInfo() else emptyList() }

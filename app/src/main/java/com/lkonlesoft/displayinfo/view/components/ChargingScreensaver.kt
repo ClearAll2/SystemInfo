@@ -49,6 +49,7 @@ import com.lkonlesoft.displayinfo.ui.theme.BatteryColor
 import com.lkonlesoft.displayinfo.utils.BatteryUtils
 import com.lkonlesoft.displayinfo.utils.ChargingState
 import kotlinx.coroutines.delay
+import org.koin.compose.koinInject
 import java.text.DateFormat
 import java.util.Date
 import kotlin.math.sin
@@ -56,6 +57,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun ChargingScreen(
+    batteryUtils: BatteryUtils = koinInject(),
     onDismiss: () -> Unit,
     onLockScreenDismiss: () -> Unit
 ) {
@@ -64,7 +66,6 @@ fun ChargingScreen(
     val window = (view.context as? Activity)?.window
     val isPortrait = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
     var isLocked by remember { mutableStateOf(false) }
-    val batteryUtils = remember { BatteryUtils(context) }
     var chargingState by remember { mutableStateOf(ChargingState()) }
     var currentTimeString by remember {
         mutableStateOf(

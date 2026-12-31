@@ -83,6 +83,8 @@ sealed class NavigationItem (
     //Monitors
     data object CPUMonitor: NavigationItem(name = R.string.cpu_usage, route = "cpuMonitor", R.drawable.developer_board_24px, R.drawable.developer_board_24px)
     data object NetworkMonitor: NavigationItem(name = R.string.network_monitor, route = "networkMonitor", R.drawable.network_check_24px, R.drawable.network_check_24px)
+    data object MemoryMonitor: NavigationItem(name = R.string.memory_monitor, route = "memoryMonitor", R.drawable.memory_24px, R.drawable.memory_24px)
+    data object BatteryMonitor: NavigationItem(name = R.string.battery_monitor, route = "batteryMonitor", R.drawable.battery_android_4_24px, R.drawable.battery_android_4_24px)
 
     //extra
     data object ConnectivityFeatures: NavigationItem(name = R.string.features, route = "connectivityFeatures",R.drawable.bluetooth_connected_24px, R.drawable.bluetooth_connected_24px)

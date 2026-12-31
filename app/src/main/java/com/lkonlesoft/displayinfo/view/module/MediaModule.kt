@@ -31,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -47,13 +46,14 @@ import com.lkonlesoft.displayinfo.view.components.IndividualLine
 import com.lkonlesoft.displayinfo.view.components.staggeredHeader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.koin.compose.koinInject
 
 @Composable
-fun MediaDashboard(onClick: () -> Unit) {
-    val context = LocalContext.current
-    val mediaFeature = remember {
-        MediaUtils(context).getAudioFeatures()
-    }
+fun MediaDashboard(
+    mediaUtils: MediaUtils = koinInject(),
+    onClick: () -> Unit
+) {
+    val mediaFeature = remember { mediaUtils.getAudioFeatures() }
     CardDashboard(
         onClick = onClick
     ) {
@@ -75,11 +75,14 @@ fun MediaDashboard(onClick: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun MediaScreen(longPressCopy: Boolean, copyTitle: Boolean, showNotice: Boolean, paddingValues: PaddingValues) {
-    val context = LocalContext.current
+fun MediaScreen(
+    mediaUtils: MediaUtils = koinInject(),
+    longPressCopy: Boolean,
+    copyTitle: Boolean,
+    showNotice: Boolean,
+    paddingValues: PaddingValues) {
     val layoutDirection = LocalLayoutDirection.current
     var isLoading by remember { mutableStateOf(true) }
-    val mediaUtils = remember { MediaUtils(context) }
     val mediaFeature = remember {
         mediaUtils.getAudioFeatures()
     }

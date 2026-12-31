@@ -19,10 +19,7 @@ import java.util.Date
 import java.util.Locale
 
 class SystemUtils(private val context: Context) {
-
-    private val pm by lazy {
-        context.packageManager
-    }
+    private val pm = context.packageManager
 
     fun getDeviceData(): List<DeviceInfo>{
         return listOf(
@@ -37,7 +34,11 @@ class SystemUtils(private val context: Context) {
             DeviceInfo(R.string.radio, getRadio()),
             DeviceInfo(R.string.bootloader, getBootloader()),
             DeviceInfo(R.string.fingerprint, getFingerprint()),
-            DeviceInfo(R.string.kernel, getKernel())
+            DeviceInfo(R.string.kernel, getKernel()),
+            DeviceInfo(R.string.page_size, buildString {
+                append(getPageSize().toString())
+                append(" KB")
+            })
         )
     }
 

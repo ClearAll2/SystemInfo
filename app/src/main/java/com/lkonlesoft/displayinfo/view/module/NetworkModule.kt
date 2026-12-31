@@ -57,13 +57,15 @@ import com.lkonlesoft.displayinfo.view.components.HeaderLine
 import com.lkonlesoft.displayinfo.view.components.IndividualLine
 import com.lkonlesoft.displayinfo.view.components.staggeredHeader
 import kotlinx.coroutines.delay
+import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
-fun NetworkDashboard(intervalMillis: Long = 5000L,onClick: () -> Unit) {
-    val context = LocalContext.current
+fun NetworkDashboard(
+    networkUtils: NetworkUtils = koinInject(),
+    intervalMillis: Long = 5000L,
+    onClick: () -> Unit) {
     var refreshKey by remember { mutableIntStateOf(0) }
-    val networkUtils = remember { NetworkUtils(context) }
     val infoList = remember(refreshKey) { networkUtils.getDashboardData() }
     // Auto-refresh every 5 seconds
     LaunchedEffect(Unit) {
@@ -93,6 +95,7 @@ fun NetworkDashboard(intervalMillis: Long = 5000L,onClick: () -> Unit) {
 
 @Composable
 fun NetworkScreen(
+    networkUtils: NetworkUtils = koinInject(),
     longPressCopy: Boolean,
     copyTitle: Boolean,
     paddingValues: PaddingValues,
@@ -102,7 +105,6 @@ fun NetworkScreen(
     val resource = LocalResources.current
     val layoutDirection = LocalLayoutDirection.current
     var refreshKey by remember { mutableIntStateOf(0) }
-    val networkUtils = remember { NetworkUtils(context) }
     var showWarningPopup by remember { mutableStateOf(false) }
     val hasPhonePermission = remember(refreshKey) { context.hasPermission(Manifest.permission.READ_PHONE_STATE) }
     val hasLocationPermission = remember(refreshKey) { context.hasPermission(Manifest.permission.ACCESS_FINE_LOCATION) }

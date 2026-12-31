@@ -467,4 +467,18 @@
     <string name="show_labels_details">Deze optie wordt genegeerd door de kleinste DPI- en lettergrootte-instellingen van het scherm</string>
     <string name="is_emulator">Is emulator</string>
     <string name="page_size">Paginagrootte</string>
+    <string name="memory_monitor">Geheugenmonitor</string>
+    <string name="battery_monitor">Batterijmonitor</string>
+    <string name="low_memory">Weinig geheugen</string>
+    <string name="memory_threshold">Geheugendrempel</string>
+    <string name="cached">In cache</string>
+    <string name="swap">Swap</string>
+    <string name="thermal_status">Thermische status</string>
+    <string name="thermal_none">Normaal</string>
+    <string name="thermal_light">Licht</string>
+    <string name="thermal_moderate">Matig</string>
+    <string name="thermal_severe">Ernstig</string>
+    <string name="thermal_critical">Kritiek</string>
+    <string name="thermal_emergency">Noodgeval</string>
+    <string name="thermal_shutdown">Uitschakelen</string>
 </resources>

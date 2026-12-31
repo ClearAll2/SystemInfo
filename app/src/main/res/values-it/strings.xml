@@ -467,4 +467,18 @@
     <string name="show_labels_details">Questa opzione viene ignorata dalle impostazioni di DPI più basso e di scala del carattere del display</string>
     <string name="is_emulator">È un emulatore</string>
     <string name="page_size">Dimensione pagina</string>
+    <string name="memory_monitor">Monitor memoria</string>
+    <string name="battery_monitor">Monitor batteria</string>
+    <string name="low_memory">Memoria insufficiente</string>
+    <string name="memory_threshold">Soglia memoria</string>
+    <string name="cached">In cache</string>
+    <string name="swap">Swap</string>
+    <string name="thermal_status">Stato termico</string>
+    <string name="thermal_none">Normale</string>
+    <string name="thermal_light">Leggero</string>
+    <string name="thermal_moderate">Moderato</string>
+    <string name="thermal_severe">Elevato</string>
+    <string name="thermal_critical">Critico</string>
+    <string name="thermal_emergency">Emergenza</string>
+    <string name="thermal_shutdown">Spegnimento</string>
 </resources>

@@ -26,7 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -44,12 +43,15 @@ import com.lkonlesoft.displayinfo.view.components.staggeredHeader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
-fun SoCDashBoard(intervalMillis: Long = 2000L, onClick: () -> Unit) {
-    val context = LocalContext.current
-    val socUtils = remember { SocUtils(context) }
+fun SoCDashBoard(
+    socUtils: SocUtils = koinInject(),
+    intervalMillis: Long = 2000L,
+    onClick: () -> Unit
+) {
     var cpuUsageInfo by remember { mutableStateOf<List<DeviceInfo>>(emptyList()) }
     // Auto-refresh every 2 seconds
     LaunchedEffect(Unit) {
@@ -80,15 +82,14 @@ fun SoCDashBoard(intervalMillis: Long = 2000L, onClick: () -> Unit) {
 
 @Composable
 fun HardwareScreen(
+    socUtils: SocUtils = koinInject(),
     longPressCopy: Boolean,
     copyTitle: Boolean,
     paddingValues: PaddingValues,
     showNotice: Boolean,
     onMonitorsClick: () -> Unit
 ) {
-    val context = LocalContext.current
     val layoutDirection = LocalLayoutDirection.current
-    val socUtils = remember { SocUtils(context) }
     var cpuClusterInfo by remember { mutableStateOf<List<List<DeviceInfo>>>(emptyList()) }
     var cpuInfoList by remember { mutableStateOf<List<DeviceInfo>>(emptyList()) }
     var cpuUsageInfo by remember { mutableStateOf<List<DeviceInfo>>(emptyList()) }

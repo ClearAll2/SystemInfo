@@ -467,4 +467,18 @@
     <string name="show_labels_details">このオプションは、ディスプレイの最小 DPI およびフォントスケール設定によって無視されます</string>
     <string name="is_emulator">エミュレーターですか</string>
     <string name="page_size">ページサイズ</string>
+    <string name="memory_monitor">メモリモニター</string>
+    <string name="battery_monitor">バッテリーモニター</string>
+    <string name="low_memory">メモリ不足</string>
+    <string name="memory_threshold">メモリしきい値</string>
+    <string name="cached">キャッシュ済み</string>
+    <string name="swap">スワップ</string>
+    <string name="thermal_status">温度状態</string>
+    <string name="thermal_none">正常</string>
+    <string name="thermal_light">軽度</string>
+    <string name="thermal_moderate">中程度</string>
+    <string name="thermal_severe">重度</string>
+    <string name="thermal_critical">危険</string>
+    <string name="thermal_emergency">緊急</string>
+    <string name="thermal_shutdown">シャットダウン</string>
 </resources>

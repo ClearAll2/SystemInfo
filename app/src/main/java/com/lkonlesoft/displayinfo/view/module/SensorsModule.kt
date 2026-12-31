@@ -43,7 +43,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
@@ -57,12 +56,14 @@ import com.lkonlesoft.displayinfo.view.components.HeaderForDashboard
 import com.lkonlesoft.displayinfo.view.components.IndividualLine
 import com.lkonlesoft.displayinfo.view.components.staggeredHeader
 import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 
 @Composable
-fun SensorsDashboard(onClick: () -> Unit) {
-    val context = LocalContext.current
-    val sensorCount = remember { SensorUtils(context).getSensorCount() }
-
+fun SensorsDashboard(
+    sensorUtils: SensorUtils = koinInject(),
+    onClick: () -> Unit
+) {
+    val sensorCount = remember { sensorUtils.getSensorCount() }
     CardDashboard(
         onClick = onClick
     ) {
@@ -82,11 +83,14 @@ fun SensorsDashboard(onClick: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
-fun SensorsScreen(longPressCopy: Boolean, copyTitle: Boolean, paddingValues: PaddingValues) {
-    val context = LocalContext.current
+fun SensorsScreen(
+    sensorUtils: SensorUtils = koinInject(),
+    longPressCopy: Boolean,
+    copyTitle: Boolean,
+    paddingValues: PaddingValues
+) {
     val coroutineScope = rememberCoroutineScope()
     val layoutDirection = LocalLayoutDirection.current
-    val sensorUtils = remember { SensorUtils(context) }
     val sensorList = remember { sensorUtils.getSensorList() }
     val detailsSheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Expanded, SheetValue.Hidden))
     var showDetailsSheet by rememberSaveable { mutableStateOf(false) }

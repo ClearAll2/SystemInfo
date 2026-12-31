@@ -12,9 +12,7 @@ import com.lkonlesoft.displayinfo.helper.dc.DeviceInfo
 import kotlin.math.sqrt
 
 class CameraUtils (private val context: Context) {
-    private val cameraManager by lazy {
-        context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
-    }
+    private val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
 
     fun getCameraCount(): DeviceInfo {
         return DeviceInfo(R.string.camera, cameraManager.cameraIdList.size)
