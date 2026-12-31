@@ -56,6 +56,8 @@ fun NetworkMonitorScreen(
     val layoutDirection = LocalLayoutDirection.current
     var snapshot by remember { mutableStateOf<NetworkTrafficSnapshot?>(null) }
     var refreshInterval by remember { mutableLongStateOf(1000L) }
+    val rawDownloadHistory = remember { mutableListOf<Float>() }
+    val rawUploadHistory = remember { mutableListOf<Float>() }
     val downloadHistory = remember { mutableStateOf(listOf<Float>()) }
     val uploadHistory = remember { mutableStateOf(listOf<Float>()) }
 
@@ -66,20 +68,18 @@ fun NetworkMonitorScreen(
                 snapshot = currentSnapshot
                 val dlKbps = currentSnapshot.downloadSpeedBps / 1024f
                 val ulKbps = currentSnapshot.uploadSpeedBps / 1024f
-                val currentDlList = downloadHistory.value.toMutableList()
-                val currentUlList = uploadHistory.value.toMutableList()
-                currentDlList.add(dlKbps)
-                currentUlList.add(ulKbps)
-                val maxHistoryPoints = 50
-                if (currentDlList.size > maxHistoryPoints) currentDlList.removeAt(0)
-                if (currentUlList.size > maxHistoryPoints) currentUlList.removeAt(0)
+                rawDownloadHistory.add(dlKbps)
+                rawUploadHistory.add(ulKbps)
+                val maxHistoryPoints = 30
+                if (rawDownloadHistory.size > maxHistoryPoints) rawDownloadHistory.removeAt(0)
+                if (rawUploadHistory.size > maxHistoryPoints) rawUploadHistory.removeAt(0)
 
                 // Normalize independently for download and upload charts so each scales to full height nicely
-                val maxDl = maxOf(10f, currentDlList.maxOrNull() ?: 10f)
-                val maxUl = maxOf(10f, currentUlList.maxOrNull() ?: 10f)
+                val maxDl = maxOf(10f, rawDownloadHistory.maxOrNull() ?: 10f)
+                val maxUl = maxOf(10f, rawUploadHistory.maxOrNull() ?: 10f)
 
-                downloadHistory.value = currentDlList.map { (it / maxDl * 100f).coerceIn(0f, 100f) }
-                uploadHistory.value = currentUlList.map { (it / maxUl * 100f).coerceIn(0f, 100f) }
+                downloadHistory.value = rawDownloadHistory.map { (it / maxDl * 100f).coerceIn(0f, 100f) }
+                uploadHistory.value = rawUploadHistory.map { (it / maxUl * 100f).coerceIn(0f, 100f) }
             }
             delay(refreshInterval.milliseconds)
         }

@@ -60,6 +60,8 @@ fun BatteryMonitorScreen(
     var state by remember { mutableStateOf<ChargingState?>(null) }
     var thermalStatus by remember { mutableStateOf("") }
     var refreshInterval by remember { mutableLongStateOf(1000L) }
+    val rawCurrentHistory = remember { mutableListOf<Float>() }
+    val rawTempHistory = remember { mutableListOf<Float>() }
     var currentHistory by remember { mutableStateOf(listOf<Float>()) }
     var tempHistory by remember { mutableStateOf(listOf<Float>()) }
 
@@ -72,21 +74,18 @@ fun BatteryMonitorScreen(
                 thermalStatus = currentThermal
 
                 val absCurrent = abs(currentState.currentMa).toFloat()
-                val rawCurrentList = currentHistory.toMutableList()
-                rawCurrentList.add(absCurrent)
-                if (rawCurrentList.size > 30) rawCurrentList.removeAt(0)
-                val maxCurrent = maxOf(500f, rawCurrentList.maxOrNull() ?: 500f)
-                currentHistory = rawCurrentList.map { (it / maxCurrent * 100f).coerceIn(0f, 100f) }
+                rawCurrentHistory.add(absCurrent)
+                if (rawCurrentHistory.size > 30) rawCurrentHistory.removeAt(0)
+                val maxCurrent = maxOf(500f, (rawCurrentHistory.maxOrNull() ?: 500f) * 1.1f)
+                currentHistory = rawCurrentHistory.map { ((it / maxCurrent) * 100f).coerceIn(0f, 100f) }
 
-                val tempVal = if (currentState.tempC > 0f) {
-                    (currentState.tempC / 60f * 100f).coerceIn(0f, 100f)
-                } else {
-                    0f
-                }
-                val updatedTempList = tempHistory.toMutableList()
-                updatedTempList.add(tempVal)
-                if (updatedTempList.size > 30) updatedTempList.removeAt(0)
-                tempHistory = updatedTempList
+                val tempVal = if (currentState.tempC > 0f) currentState.tempC else 0f
+                rawTempHistory.add(tempVal)
+                if (rawTempHistory.size > 30) rawTempHistory.removeAt(0)
+                val minTemp = (rawTempHistory.minOrNull() ?: 0f) - 2f
+                val maxTemp = (rawTempHistory.maxOrNull() ?: 60f) + 2f
+                val tempRange = (maxTemp - minTemp).coerceAtLeast(4f)
+                tempHistory = rawTempHistory.map { (((it - minTemp) / tempRange) * 100f).coerceIn(0f, 100f) }
             }
             delay(refreshInterval.milliseconds)
         }

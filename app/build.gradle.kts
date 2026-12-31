@@ -5,7 +5,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val buildCode = 68
+val buildCode = 69
 val buildName = "5.4"
 val appId = "com.lkonlesoft.displayinfo"
 

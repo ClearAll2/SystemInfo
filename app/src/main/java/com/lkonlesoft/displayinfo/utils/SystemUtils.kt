@@ -38,7 +38,8 @@ class SystemUtils(private val context: Context) {
             DeviceInfo(R.string.page_size, buildString {
                 append(getPageSize().toString())
                 append(" KB")
-            })
+            }),
+            DeviceInfo(R.string.is_emulator, if (isEmulator()) context.getString(R.string.yes) else context.getString(R.string.no))
         )
     }
 
@@ -67,8 +68,7 @@ class SystemUtils(private val context: Context) {
             DeviceInfo(R.string.usb_debug, if (isUsbDebuggingEnabled()) context.getString(R.string.enabled) else context.getString(R.string.disabled)),
             DeviceInfo(R.string.treble, if (isTrebleSupported()) context.getString(R.string.supported) else context.getString(R.string.not_supported)),
             DeviceInfo(R.string.seamless_update, if (isSeamlessUpdateSupported()) context.getString(R.string.supported) else context.getString(R.string.not_supported)),
-            DeviceInfo(R.string.active_slot, if (isSeamlessUpdateSupported() && getActiveSlot() != context.getString(R.string.unknown)) getActiveSlot() else context.getString(R.string.n_a)),
-            DeviceInfo(R.string.is_emulator, if (isEmulator()) context.getString(R.string.yes) else context.getString(R.string.no))
+            DeviceInfo(R.string.active_slot, if (isSeamlessUpdateSupported() && getActiveSlot() != context.getString(R.string.unknown)) getActiveSlot() else context.getString(R.string.n_a))
         )
     }
 
