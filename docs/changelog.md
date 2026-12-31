@@ -4,15 +4,15 @@ Thank you for choosing System Info! We're constantly making changes and improvem
 
 ## 5.4
 
-* New Battery \& Memory Monitor.
-* System \& SoC info improvements.
+* New Battery and Memory Monitor.
+* System and SoC info improvements.
 * Updated Uzbek translation (thanks to Sherzodbek Sher).
 * Bug fixes and performance improvements.
 
 ## 5.3
 
 * New "Show navigation button labels" option.
-* Improvements to the Connectivity \& Sensor screen.
+* Improvements to the Connectivity and Sensor screen.
 
 ## 5.2
 
@@ -66,4 +66,88 @@ Thank you for choosing System Info! We're constantly making changes and improvem
 * New Camera and Apps section for details dashboard
 * More info of SoC, Bluetooth and more
 * Android 17 ready
+
+## 3.12
+
+* Refine Material 3 color scheme
+
+## 3.11
+
+* App stability improvment.
+
+## 3.10
+
+* App stability improvment.
+* Minor changes.
+
+## 3.9
+
+* Minor improvements and tweaks.
+
+## 3.8
+
+* Added: app type filtering.
+* Minor improvements and tweaks.
+
+## 3.7
+
+* Added: Apps info
+
+## 3.6
+
+* New Connectivity info
+* Several improvements
+
+## 3.5
+
+* Minor improvements.
+
+## 3.4
+
+* Added support for Vietnamese, Japanese, Korean, Chinese, Russian, Spanish, Portuguese, Italian, German, French, and Dutch.
+* Minimum supported Android version raised to Android 6.0 (API level 23).
+
+## 3.3
+
+* New "Copy Title" option.
+* Minor improvements.
+
+## 3.2
+
+* Minor improvements.
+
+## 3.1
+
+* Added Camera info.
+* Added more details regarding System and Display info.
+* Fixed: SIM info should now display multiple SIM correctly.
+* Continuously enhance and refine the user interface.
+
+## 3.0
+
+* New version 3.0 - new look and feel!
+
+## 2.3
+
+* Added SIM info.
+* Implemented various UI improvements and tweaks.
+
+## 2.2
+
+* Fixed incorrect Device's display values.
+* Implemented various UI improvements and tweaks.
+
+## 2.0
+
+* A completely revamped design for a fresh, modern look.
+
+## 1.6.3
+
+* Add battery cycle count widget
+
+## ?.?
+
+* ??
+
+© 2027 LKONLE, and published to Google Play Store.
 
